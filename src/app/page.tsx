@@ -36,37 +36,7 @@ export default function Home() {
             <TechStack />
           </ScrollReveal>
 
-          {/* 3b. Mobile Clean Impact Summary (plain-English, zero boxes) */}
-          <ScrollReveal className="md:hidden px-4 py-8 bg-theme-base border-t border-theme-border/60">
-            <div className="grid grid-cols-3 gap-3 text-left">
-              <div>
-                <span className="text-xl font-black font-sans text-theme-primary block tracking-tight">
-                  3+ yrs
-                </span>
-                <span className="text-[11px] font-mono text-theme-muted leading-snug block mt-0.5">
-                  Production apps
-                </span>
-              </div>
-              <div>
-                <span className="text-xl font-black font-sans text-theme-accent block tracking-tight">
-                  60%
-                </span>
-                <span className="text-[11px] font-mono text-theme-muted leading-snug block mt-0.5">
-                  Faster delivery
-                </span>
-              </div>
-              <div>
-                <span className="text-xl font-black font-sans text-theme-primary block tracking-tight">
-                  100+
-                </span>
-                <span className="text-[11px] font-mono text-theme-muted leading-snug block mt-0.5">
-                  AI courses live
-                </span>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* 4. Selected Production Projects (Orbito, ReviewSage AI, Shomes, Oryn UI, etc.) */}
+          {/* 4. Selected Production Projects (Orbito, AI Learning Platform, Oryn UI, Shomes) */}
           <WorkSection />
 
           {/* 4b. Single Codebase Language Distribution Strip (shared across mobile & desktop) */}

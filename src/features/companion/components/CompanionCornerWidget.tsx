@@ -253,7 +253,7 @@ export function CompanionCornerWidget() {
         onHeadPet={handleHeadPet}
         onPokeKey={() => handleBodyPoke("belly")}
         onHighFive={triggerHighFive}
-        initialTransform="translate3d(84vw, 44vh, 0) translate(-50%, -50%) scale(0.76)"
+        initialTransform="translate3d(calc(100vw - 96px), calc(100vh - 48px), 0) translate(-50%, -50%) scale(0.76)"
       />
 
       <CompanionHomeDock

@@ -136,12 +136,19 @@ export function useCompanionLoop({
       if (viewMode === "home") {
         const isDesktop = r.width >= 768;
         const isCompact = r.width < 640;
-        const tucked = liveRef.current.homeTucked;
-        sim.floorY = isDesktop ? r.height - 175 : r.height - 165;
+        const tucked = window.scrollY > (isCompact ? 120 : 360);
+        if (tucked !== liveRef.current.homeTucked) {
+          onHomeTuckChange(tucked);
+        }
+        sim.floorY = isCompact
+          ? r.height - 46
+          : isDesktop
+            ? r.height - 175
+            : r.height - 165;
         sim.ceilY = 86;
         if (isCompact) {
-          sim.homeX = Math.max(70, r.width - 52);
-          sim.homeY = 104;
+          sim.homeX = Math.max(120, r.width - 96);
+          sim.homeY = Math.max(160, r.height - 48);
         } else if (tucked) {
           sim.homeX = Math.max(120, r.width - 76);
           sim.homeY = 122;
@@ -166,7 +173,7 @@ export function useCompanionLoop({
         sizeCanvasIfNeeded(r.width, r.height);
       }
 
-      if (isInit) {
+      if (isInit || (r.width < 640 && !sim.drag.active)) {
         sim.x = sim.homeX;
         sim.y = sim.homeY;
       } else {
@@ -190,11 +197,14 @@ export function useCompanionLoop({
           stageRectRef.current = { left: r.left, top: r.top, width: r.width, height: r.height };
           return;
         }
-        const tucked = window.scrollY > 360;
+        const { width, height } = stageRectRef.current;
+        const tucked = window.scrollY > (width < 640 ? 120 : 360);
         if (tucked !== liveRef.current.homeTucked) {
           onHomeTuckChange(tucked);
-          const { width, height } = stageRectRef.current;
-          if (width >= 640) {
+          if (width < 640) {
+            simRef.current.homeX = Math.max(120, width - 96);
+            simRef.current.homeY = Math.max(160, height - 48);
+          } else {
             simRef.current.homeX = tucked
               ? Math.max(120, width - 76)
               : width >= 768

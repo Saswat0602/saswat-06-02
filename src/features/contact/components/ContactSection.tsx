@@ -178,22 +178,23 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
             </a>
           </div>
 
-          {/* Clean Action Row */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-7">
+          {/* Clean Action Row: Single balanced 3-up row on mobile, compact pills on desktop */}
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 mb-6 sm:mb-7">
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-theme-border bg-theme-surface/70 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors cursor-pointer min-h-[40px]"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-theme-border bg-theme-surface/70 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors cursor-pointer min-h-[40px]"
             >
               {copiedEmail ? (
                 <>
-                  <Check size={13} className="text-theme-accent" />
+                  <Check size={13} className="text-theme-accent flex-shrink-0" />
                   <span className="text-theme-accent font-semibold">Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy size={13} className="text-theme-muted" />
-                  <span>Copy Email</span>
+                  <Copy size={13} className="text-theme-muted flex-shrink-0" />
+                  <span className="sm:hidden">Copy</span>
+                  <span className="hidden sm:inline">Copy Email</span>
                 </>
               )}
             </button>
@@ -202,9 +203,9 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 text-xs font-mono text-emerald-400 transition-colors min-h-[40px]"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 text-xs font-mono text-emerald-400 transition-colors min-h-[40px]"
             >
-              <MessageCircle size={13} />
+              <MessageCircle size={13} className="flex-shrink-0" />
               <span>WhatsApp</span>
             </a>
 
@@ -212,15 +213,15 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href="/resume"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-theme-border bg-theme-surface/70 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors min-h-[40px]"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-theme-border bg-theme-surface/70 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors min-h-[40px]"
             >
-              <FileText size={13} className="text-theme-accent" />
+              <FileText size={13} className="text-theme-accent flex-shrink-0" />
               <span>Resume</span>
             </a>
           </div>
 
           {/* Clean Inline Links & Location */}
-          <div className="pt-4 border-t border-theme-border/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-theme-muted">
+          <div className="pt-4 border-t border-theme-border/60 flex flex-wrap items-center justify-between sm:justify-start gap-x-4 sm:gap-x-5 gap-y-2 text-xs font-mono text-theme-muted">
             <a
               href={`tel:${userData.about.phone}`}
               className="hover:text-theme-primary transition-colors"

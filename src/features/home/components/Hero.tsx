@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, MapPin, Layers, Cpu, Mail, Compass, Workflow, Smartphone, FileText } from "lucide-react";
+import Link from "next/link";
 import { userData } from "@/lib/data";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
 import {
@@ -61,7 +62,7 @@ export function Hero() {
   return (
     <section
       onPointerMove={handlePointerMove}
-      className="relative w-full min-h-0 sm:min-h-screen flex flex-col items-start sm:items-center justify-start sm:justify-center overflow-hidden px-5 sm:px-6 md:px-8 pt-20 pb-10 sm:pt-24 sm:pb-16 bg-theme-base text-theme-primary transition-colors duration-300 max-w-full"
+      className="relative w-full min-h-[100dvh] sm:min-h-screen flex flex-col items-start sm:items-center justify-center overflow-hidden px-5 sm:px-6 md:px-8 pt-20 pb-16 sm:pt-24 sm:pb-16 bg-theme-base text-theme-primary transition-colors duration-300 max-w-full"
     >
       {/* Dynamic Background: Blueprint Grid & Ambient Vignette */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -94,9 +95,10 @@ export function Hero() {
       <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-start sm:items-center text-left sm:text-center w-full">
         {/* Status & Focus Line */}
         <div className="hero-enter inline-flex flex-wrap items-center justify-start sm:justify-center gap-2 mb-4 sm:mb-7 max-w-full">
-          {/* Mobile crisp badge line: full role and company, no green dot, no truncation */}
-          <div className="sm:hidden inline-flex items-center px-3 py-1 rounded-full border border-theme-border/80 bg-theme-surface/60 text-[11px] font-mono text-theme-secondary">
-            <span>SDE 1 at NetTantra Technologies</span>
+          {/* Mobile clean borderless eyebrow */}
+          <div className="sm:hidden inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-theme-accent font-medium">
+            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-theme-accent flex-shrink-0" />
+            <span>Saswat Ranjan · SDE 1</span>
           </div>
 
           {/* Desktop open typographic eyebrow */}
@@ -116,12 +118,13 @@ export function Hero() {
         </div>
 
         {/* Headline */}
-        <div className="hero-enter hero-enter-d1 mb-3.5 sm:mb-6 w-full sm:px-2">
-          {/* Mobile: Bold monumental left-aligned editorial display headline */}
-          <h1 className="sm:hidden text-[38px] xs:text-[43px] font-black font-sans tracking-tight leading-[1.03] text-theme-primary text-left">
-            Engineering scalable{" "}
-            <span className="text-theme-accent">full-stack</span>{" "}
-            systems &amp; AI agents.
+        <div className="hero-enter hero-enter-d1 mb-4 sm:mb-6 w-full sm:px-2">
+          {/* Mobile: Clean non-breaking display headline */}
+          <h1 className="sm:hidden text-[34px] xs:text-[38px] font-black font-sans tracking-tight leading-[1.06] text-theme-primary text-left">
+            Building fast{" "}
+            <span className="text-theme-accent whitespace-nowrap">full-stack</span>{" "}
+            apps &amp;{" "}
+            <span className="text-theme-accent whitespace-nowrap">AI agents.</span>
           </h1>
 
           {/* Desktop/Tablet: Interactive Elastic Canvas Typography */}
@@ -137,9 +140,11 @@ export function Hero() {
         </div>
 
         {/* Introduction Subtitle */}
-        <p className="hero-enter hero-enter-d2 max-w-md sm:max-w-3xl text-sm sm:text-base md:text-lg text-theme-secondary mb-6 sm:mb-10 leading-relaxed font-sans font-light sm:px-2 text-left sm:text-center">
+        <p className="hero-enter hero-enter-d2 max-w-md sm:max-w-3xl text-sm sm:text-base md:text-lg text-theme-secondary mb-7 sm:mb-10 leading-relaxed font-sans font-light sm:px-2 text-left sm:text-center">
           <span className="sm:hidden">
-            I&apos;m <strong className="text-theme-primary font-semibold">Saswat Ranjan</strong>. I build with Next.js and React Native, plus video automation pipelines and production RAG workflows.
+            Next.js, NestJS &amp; React Native engineer at{" "}
+            <strong className="text-theme-primary font-semibold">NetTantra</strong>{" "}
+            shipping automated pipelines &amp; enterprise RAG.
           </span>
           <span className="hidden sm:inline">
             Software Engineer (SDE 1) at NetTantra Technologies with 3+ years of production experience shipping high-throughput web apps, cross-platform mobile applications, automated video generation pipelines, and agentic AI integrations.
@@ -159,87 +164,45 @@ export function Hero() {
           ))}
         </div>
 
-        {/* Mobile Call to Actions: Full-width Primary + 2-column Secondary row */}
-        <div className="hero-enter hero-enter-d2 sm:hidden grid grid-cols-2 gap-2.5 w-full mb-7">
+        {/* Mobile Call to Actions: Sleek Single Pill + Open Inline Text Links (Zero Stacked Boxes) */}
+        <div className="hero-enter hero-enter-d2 sm:hidden flex flex-wrap items-center gap-x-5 gap-y-3 w-full mb-8">
           <CoordinateInkButton
             href="/projects"
             label="Explore Work"
             variant="primary"
-            size="md"
-            rounded="xl"
-            icon={<ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />}
-            className="col-span-2 w-full min-h-[46px] font-semibold"
+            size="sm"
+            rounded="full"
+            icon={<ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+            className="min-h-[42px] px-5 font-semibold"
           />
 
-          <CoordinateInkButton
+          <Link
             href="/#contact"
             onClick={handleContactScroll}
-            label="Direct Contact"
-            variant="secondary"
-            size="sm"
-            rounded="xl"
-            icon={<Mail size={14} />}
-            iconPosition="left"
-            className="w-full min-h-[44px]"
-          />
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-theme-primary hover:text-theme-accent transition-colors py-2"
+          >
+            <span>Contact</span>
+            <ArrowRight size={12} className="text-theme-accent" />
+          </Link>
 
-          <CoordinateInkButton
+          <a
             href="/resume"
             target="_blank"
             rel="noopener noreferrer"
-            label="Resume [PDF]"
-            variant="secondary"
-            size="sm"
-            rounded="xl"
-            icon={<FileText size={14} className="text-theme-accent" />}
-            iconPosition="left"
-            className="w-full min-h-[44px] font-mono"
-          />
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-theme-secondary hover:text-theme-accent transition-colors py-2"
+          >
+            <span>Resume</span>
+            <FileText size={12} className="text-theme-accent" />
+          </a>
         </div>
 
-        {/* Mobile Unified 2x2 Hairline Capability Matrix + Bottom Meta */}
-        <div className="hero-enter hero-enter-d3 sm:hidden w-full">
-          <div className="w-full rounded-2xl border border-theme-border/80 bg-theme-surface/80 grid grid-cols-2 overflow-hidden">
-            <div className="p-3.5 border-r border-b border-theme-border/60">
-              <Layers size={15} className="text-theme-accent mb-2" />
-              <div className="text-xs font-bold text-theme-primary font-sans">Full stack</div>
-              <div className="text-[11px] font-mono text-theme-muted mt-0.5 leading-snug">
-                Next.js 15, React 19, Node
-              </div>
-            </div>
-
-            <div className="p-3.5 border-b border-theme-border/60">
-              <Smartphone size={15} className="text-theme-accent mb-2" />
-              <div className="text-xs font-bold text-theme-primary font-sans">Mobile apps</div>
-              <div className="text-[11px] font-mono text-theme-muted mt-0.5 leading-snug">
-                React Native
-              </div>
-            </div>
-
-            <div className="p-3.5 border-r border-theme-border/60">
-              <Workflow size={15} className="text-theme-accent mb-2" />
-              <div className="text-xs font-bold text-theme-primary font-sans">AI agents</div>
-              <div className="text-[11px] font-mono text-theme-muted mt-0.5 leading-snug">
-                GenAI integration
-              </div>
-            </div>
-
-            <div className="p-3.5">
-              <Cpu size={15} className="text-theme-accent mb-2" />
-              <div className="text-xs font-bold text-theme-primary font-sans">Enterprise RAG</div>
-              <div className="text-[11px] font-mono text-theme-muted mt-0.5 leading-snug">
-                AWS Bedrock
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-theme-muted">
-            <span>3+ years in production</span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin size={11} className="text-theme-accent flex-shrink-0" />
-              <span>Bhubaneswar, India</span>
-            </span>
-          </div>
+        {/* Mobile Quiet Metadata Footer Line */}
+        <div className="hero-enter hero-enter-d3 sm:hidden w-full pt-4 border-t border-theme-border/60 flex items-center justify-between text-[11px] font-mono text-theme-muted pr-12">
+          <span>3+ yrs in production</span>
+          <span className="inline-flex items-center gap-1">
+            <MapPin size={11} className="text-theme-accent flex-shrink-0" />
+            <span>Bhubaneswar, IN</span>
+          </span>
         </div>
 
         {/* Desktop Call to Actions — Centered Magnetic Row (sm+) */}
