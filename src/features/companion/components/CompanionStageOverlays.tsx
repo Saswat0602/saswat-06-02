@@ -71,6 +71,7 @@ export interface CompanionStageOverlaysProps {
   onNextDevJoke?: () => void;
   focusSecondsLeft?: number | null;
   onStopFocus?: () => void;
+  compactHidden?: boolean;
 }
 
 export function CompanionStageOverlays({
@@ -98,6 +99,7 @@ export function CompanionStageOverlays({
   onNextDevJoke,
   focusSecondsLeft = null,
   onStopFocus,
+  compactHidden = false,
 }: CompanionStageOverlaysProps) {
   return (
     <>
@@ -239,7 +241,9 @@ export function CompanionStageOverlays({
       <div
         data-mochi-el="speech"
         aria-live="polite"
-        className="pointer-events-none absolute left-0 top-0 z-[47] w-max max-w-[min(320px,86vw)] will-change-transform transition-opacity duration-150"
+        className={`pointer-events-none absolute left-0 top-0 z-[47] w-max max-w-[min(320px,86vw)] will-change-transform transition-opacity duration-150 ${
+          compactHidden ? "max-sm:hidden" : ""
+        }`}
         style={{ opacity: devJoke || speechShown ? 1 : 0 }}
       >
         {devJoke ? (

@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowRight, MapPin, Layers, Cpu, Mail, Compass, Workflow, Smartphone, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Layers, Cpu, Mail, Compass, Workflow, Smartphone, FileText } from "lucide-react";
 import Link from "next/link";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { userData } from "@/lib/data";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
 import {
@@ -62,7 +63,7 @@ export function Hero() {
   return (
     <section
       onPointerMove={handlePointerMove}
-      className="relative w-full min-h-[100dvh] sm:min-h-screen flex flex-col items-start sm:items-center justify-center overflow-hidden px-5 sm:px-6 md:px-8 pt-20 pb-16 sm:pt-24 sm:pb-16 bg-theme-base text-theme-primary transition-colors duration-300 max-w-full"
+      className="relative w-full min-h-[100svh] sm:min-h-screen flex flex-col items-start sm:items-center justify-between sm:justify-center overflow-hidden px-5 sm:px-6 md:px-8 pt-24 pb-7 sm:pt-24 sm:pb-16 bg-theme-base text-theme-primary transition-colors duration-300 max-w-full"
     >
       {/* Dynamic Background: Blueprint Grid & Ambient Vignette */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -92,167 +93,198 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-theme-base/50 to-theme-base" />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-start sm:items-center text-left sm:text-center w-full">
-        {/* Status & Focus Line */}
-        <div className="hero-enter inline-flex flex-wrap items-center justify-start sm:justify-center gap-2 mb-4 sm:mb-7 max-w-full">
-          {/* Mobile clean borderless eyebrow */}
-          <div className="sm:hidden inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-theme-accent font-medium">
-            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-theme-accent flex-shrink-0" />
-            <span>Saswat Ranjan · SDE 1</span>
-          </div>
+      <div className="relative z-10 max-w-5xl mx-auto flex-1 sm:flex-none flex flex-col items-start sm:items-center justify-between sm:justify-center text-left sm:text-center w-full">
+        {/* Top/Main Hero Cluster (optically centered on mobile & centered on sm+) */}
+        <div className="my-auto sm:my-0 w-full flex flex-col items-start sm:items-center pt-2 sm:pt-0">
+          {/* Status & Focus Line */}
+          <div className="hero-enter inline-flex flex-wrap items-center justify-start sm:justify-center gap-2 mb-3.5 sm:mb-7 max-w-full">
+            {/* Mobile clean single-line status eyebrow */}
+            <div className="sm:hidden inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-theme-accent font-medium whitespace-nowrap">
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-theme-accent flex-shrink-0" />
+              <span>SDE 1 · NetTantra</span>
+            </div>
 
-          {/* Desktop open typographic eyebrow */}
-          <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-theme-accent font-medium tracking-wider uppercase">
-            <Compass size={12} className="flex-shrink-0" />
-            <PrecisionDecode text="Full-Stack & Applied AI" duration={600} />
-          </div>
-          <span className="text-theme-muted hidden sm:inline">·</span>
-          <div className="hidden sm:flex items-center gap-1 text-xs font-mono text-theme-secondary">
-            <span>3+ YOE · SDE 1</span>
-          </div>
-          <span className="text-theme-muted hidden sm:inline">·</span>
-          <div className="hidden sm:flex items-center gap-1 text-xs font-mono text-theme-muted">
-            <MapPin size={12} className="text-theme-accent flex-shrink-0" />
-            <span>Bhubaneswar, India</span>
-          </div>
-        </div>
-
-        {/* Headline */}
-        <div className="hero-enter hero-enter-d1 mb-4 sm:mb-6 w-full sm:px-2">
-          {/* Mobile: Clean non-breaking display headline */}
-          <h1 className="sm:hidden text-[34px] xs:text-[38px] font-black font-sans tracking-tight leading-[1.06] text-theme-primary text-left">
-            Building fast{" "}
-            <span className="text-theme-accent whitespace-nowrap">full-stack</span>{" "}
-            apps &amp;{" "}
-            <span className="text-theme-accent whitespace-nowrap">AI agents.</span>
-          </h1>
-
-          {/* Desktop/Tablet: Interactive Elastic Canvas Typography */}
-          <div className="hidden sm:block">
-            <ElasticHeroName
-              name={userData.name}
-              onRippleClick={() => notifyAction("hearts", "WHOA—WOBBLY TYPOGRAPHY!!")}
-            />
-            <div className="text-lg md:text-xl font-mono font-medium tracking-tight text-theme-accent mt-2 leading-snug">
-              <PrecisionDecode text="Full-Stack Systems • Mobile Applications • Agent & AI Integration • GenAI & RAG" duration={750} />
+            {/* Desktop open typographic eyebrow */}
+            <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-theme-accent font-medium tracking-wider uppercase">
+              <Compass size={12} className="flex-shrink-0" />
+              <PrecisionDecode text="Full-Stack & Applied AI" duration={600} />
+            </div>
+            <span className="text-theme-muted hidden sm:inline">·</span>
+            <div className="hidden sm:flex items-center gap-1 text-xs font-mono text-theme-secondary">
+              <span>3+ YOE · SDE 1</span>
+            </div>
+            <span className="text-theme-muted hidden sm:inline">·</span>
+            <div className="hidden sm:flex items-center gap-1 text-xs font-mono text-theme-muted">
+              <MapPin size={12} className="text-theme-accent flex-shrink-0" />
+              <span>Bhubaneswar, India</span>
             </div>
           </div>
-        </div>
 
-        {/* Introduction Subtitle */}
-        <p className="hero-enter hero-enter-d2 max-w-md sm:max-w-3xl text-sm sm:text-base md:text-lg text-theme-secondary mb-7 sm:mb-10 leading-relaxed font-sans font-light sm:px-2 text-left sm:text-center">
-          <span className="sm:hidden">
-            Next.js, NestJS &amp; React Native engineer at{" "}
-            <strong className="text-theme-primary font-semibold">NetTantra</strong>{" "}
-            shipping automated pipelines &amp; enterprise RAG.
-          </span>
-          <span className="hidden sm:inline">
-            Software Engineer (SDE 1) at NetTantra Technologies with 3+ years of production experience shipping high-throughput web apps, cross-platform mobile applications, automated video generation pipelines, and agentic AI integrations.
-          </span>
-        </p>
-
-        {/* Core Competencies Badges — desktop/tablet */}
-        <div className="hero-enter hero-enter-d3 hidden sm:flex flex-wrap items-center justify-center gap-2.5 mb-10 max-w-3xl">
-          {coreCompetencies.map(({ label, icon: Icon }) => (
-            <div
-              key={label}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-theme-border bg-theme-surface/90 text-xs text-theme-secondary shadow-xs hover:border-theme-accent hover:text-theme-primary transition-colors duration-200 font-mono"
-            >
-              <Icon size={13} className="text-theme-accent flex-shrink-0" />
-              <span>{label}</span>
+          {/* Headline */}
+          <div className="hero-enter hero-enter-d1 mb-4 sm:mb-6 w-full sm:px-2">
+            {/* Mobile: Authoritative Identity Headline + Discipline Subline */}
+            <div className="sm:hidden">
+              <h1 className="text-[clamp(2.3rem,11.2vw,3.15rem)] font-black font-sans tracking-tight leading-[0.98] text-theme-primary text-left">
+                Saswat Ranjan
+                <span className="block text-theme-accent">Mohanty.</span>
+              </h1>
+              <p className="text-xs font-mono text-theme-secondary tracking-wide mt-3">
+                Full-Stack · Mobile · Applied AI Engineer
+              </p>
             </div>
-          ))}
+
+            {/* Desktop/Tablet: Interactive Elastic Canvas Typography */}
+            <div className="hidden sm:block">
+              <ElasticHeroName
+                name={userData.name}
+                onRippleClick={() => notifyAction("hearts", "WHOA—WOBBLY TYPOGRAPHY!!")}
+              />
+              <div className="text-lg md:text-xl font-mono font-medium tracking-tight text-theme-accent mt-2 leading-snug">
+                <PrecisionDecode text="Full-Stack Systems • Mobile Applications • Agent & AI Integration • GenAI & RAG" duration={750} />
+              </div>
+            </div>
+          </div>
+
+          {/* Introduction Subtitle */}
+          <p className="hero-enter hero-enter-d2 max-w-[36ch] sm:max-w-3xl text-sm sm:text-base md:text-lg text-theme-secondary mb-6 sm:mb-10 leading-relaxed font-sans font-light sm:px-2 text-left sm:text-center">
+            <span className="sm:hidden">
+              Shipping high-throughput <strong className="text-theme-primary font-semibold">Next.js</strong> &amp;{" "}
+              <strong className="text-theme-primary font-semibold">React Native</strong> systems alongside automated media pipelines and Bedrock RAG.
+            </span>
+            <span className="hidden sm:inline">
+              Software Engineer (SDE 1) at NetTantra Technologies with 3+ years of production experience shipping high-throughput web apps, cross-platform mobile applications, automated video generation pipelines, and agentic AI integrations.
+            </span>
+          </p>
+
+          {/* Core Competencies Badges — desktop/tablet */}
+          <div className="hero-enter hero-enter-d3 hidden sm:flex flex-wrap items-center justify-center gap-2.5 mb-10 max-w-3xl">
+            {coreCompetencies.map(({ label, icon: Icon }) => (
+              <div
+                key={label}
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-theme-border bg-theme-surface/90 text-xs text-theme-secondary shadow-xs hover:border-theme-accent hover:text-theme-primary transition-colors duration-200 font-mono"
+              >
+                <Icon size={13} className="text-theme-accent flex-shrink-0" />
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile Call to Actions: Guaranteed Single-Row Pair + Clean Inline Social Links */}
+          <div className="hero-enter hero-enter-d2 sm:hidden flex flex-col items-start gap-4 w-full">
+            <div className="flex items-center gap-4 w-full">
+              <CoordinateInkButton
+                href="/projects"
+                label="Explore Work"
+                variant="primary"
+                size="sm"
+                rounded="full"
+                icon={<ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+                className="min-h-[42px] px-5 font-semibold whitespace-nowrap"
+              />
+
+              <a
+                href="/resume"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-theme-primary hover:text-theme-accent transition-colors py-2.5 whitespace-nowrap"
+              >
+                <FileText size={13} className="text-theme-accent flex-shrink-0" />
+                <span>Resume</span>
+                <ArrowUpRight size={12} className="text-theme-muted" />
+              </a>
+            </div>
+
+            <div className="flex items-center gap-5 text-xs font-mono text-theme-muted">
+              <a
+                href="https://github.com/Saswat0602"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-theme-primary transition-colors py-1"
+              >
+                <GithubIcon size={13} className="text-theme-accent" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/saswat0602"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-theme-primary transition-colors py-1"
+              >
+                <LinkedinIcon size={13} className="text-theme-accent" />
+                <span>LinkedIn</span>
+              </a>
+              <Link
+                href="/#contact"
+                onClick={handleContactScroll}
+                className="inline-flex items-center gap-1 hover:text-theme-primary transition-colors py-1"
+              >
+                <span>Contact</span>
+                <ArrowRight size={12} className="text-theme-accent" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Desktop Call to Actions — Centered Magnetic Row (sm+) */}
+          <div className="hero-enter hero-enter-d3 hidden sm:flex flex-row items-center justify-center gap-4 mb-8 w-auto">
+            <MagneticButton strength={0.25} radius={90} className="w-fit">
+              <CoordinateInkButton
+                href="/projects"
+                onMouseEnter={() => notifyHover("projects", "Let's inspect the shipped systems!")}
+                onMouseLeave={() => notifyHover(null)}
+                label="Explore Work"
+                variant="primary"
+                size="md"
+                rounded="xl"
+                icon={<ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />}
+                className="min-h-[44px]"
+              />
+            </MagneticButton>
+
+            <MagneticButton strength={0.25} radius={90} className="w-fit">
+              <CoordinateInkButton
+                href="/#contact"
+                onMouseEnter={() => notifyHover("hire", "YES! Let's build something awesome together!")}
+                onMouseLeave={() => notifyHover(null)}
+                onClick={handleContactScroll}
+                label="Direct Contact"
+                variant="secondary"
+                size="md"
+                rounded="xl"
+                icon={<Mail size={15} />}
+                iconPosition="left"
+                className="min-h-[44px]"
+              />
+            </MagneticButton>
+
+            <MagneticButton strength={0.25} radius={90} className="w-fit">
+              <CoordinateInkButton
+                href="/resume"
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => notifyHover("resume", "Clean engineering track record. Zero fluff.")}
+                onMouseLeave={() => notifyHover(null)}
+                label="Resume [PDF]"
+                variant="accent"
+                size="md"
+                rounded="xl"
+                icon={<FileText size={14} className="text-theme-accent" />}
+                iconPosition="left"
+                className="font-mono min-h-[44px]"
+              />
+            </MagneticButton>
+          </div>
         </div>
 
-        {/* Mobile Call to Actions: Sleek Single Pill + Open Inline Text Links (Zero Stacked Boxes) */}
-        <div className="hero-enter hero-enter-d2 sm:hidden flex flex-wrap items-center gap-x-5 gap-y-3 w-full mb-8">
-          <CoordinateInkButton
-            href="/projects"
-            label="Explore Work"
-            variant="primary"
-            size="sm"
-            rounded="full"
-            icon={<ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
-            className="min-h-[42px] px-5 font-semibold"
-          />
-
-          <Link
-            href="/#contact"
-            onClick={handleContactScroll}
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-theme-primary hover:text-theme-accent transition-colors py-2"
+        {/* Mobile Bottom Scroll Cue (concise non-truncating anchor clear of MOCHI) */}
+        <div className="hero-enter hero-enter-d3 sm:hidden w-full pt-3.5 border-t border-theme-border/60 flex items-center justify-start pr-36">
+          <button
+            type="button"
+            onClick={() => scrollToTarget("#about")}
+            className="inline-flex items-center gap-2 text-[11px] font-mono text-theme-muted hover:text-theme-accent transition-colors cursor-pointer py-0.5 whitespace-nowrap"
           >
-            <span>Contact</span>
-            <ArrowRight size={12} className="text-theme-accent" />
-          </Link>
-
-          <a
-            href="/resume"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-theme-secondary hover:text-theme-accent transition-colors py-2"
-          >
-            <span>Resume</span>
-            <FileText size={12} className="text-theme-accent" />
-          </a>
-        </div>
-
-        {/* Mobile Quiet Metadata Footer Line */}
-        <div className="hero-enter hero-enter-d3 sm:hidden w-full pt-4 border-t border-theme-border/60 flex items-center justify-between text-[11px] font-mono text-theme-muted pr-12">
-          <span>3+ yrs in production</span>
-          <span className="inline-flex items-center gap-1">
-            <MapPin size={11} className="text-theme-accent flex-shrink-0" />
-            <span>Bhubaneswar, IN</span>
-          </span>
-        </div>
-
-        {/* Desktop Call to Actions — Centered Magnetic Row (sm+) */}
-        <div className="hero-enter hero-enter-d3 hidden sm:flex flex-row items-center justify-center gap-4 mb-8 w-auto">
-          <MagneticButton strength={0.25} radius={90} className="w-fit">
-            <CoordinateInkButton
-              href="/projects"
-              onMouseEnter={() => notifyHover("projects", "Let's inspect the shipped systems!")}
-              onMouseLeave={() => notifyHover(null)}
-              label="Explore Work"
-              variant="primary"
-              size="md"
-              rounded="xl"
-              icon={<ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />}
-              className="min-h-[44px]"
-            />
-          </MagneticButton>
-
-          <MagneticButton strength={0.25} radius={90} className="w-fit">
-            <CoordinateInkButton
-              href="/#contact"
-              onMouseEnter={() => notifyHover("hire", "YES! Let's build something awesome together!")}
-              onMouseLeave={() => notifyHover(null)}
-              onClick={handleContactScroll}
-              label="Direct Contact"
-              variant="secondary"
-              size="md"
-              rounded="xl"
-              icon={<Mail size={15} />}
-              iconPosition="left"
-              className="min-h-[44px]"
-            />
-          </MagneticButton>
-
-          <MagneticButton strength={0.25} radius={90} className="w-fit">
-            <CoordinateInkButton
-              href="/resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => notifyHover("resume", "Clean engineering track record. Zero fluff.")}
-              onMouseLeave={() => notifyHover(null)}
-              label="Resume [PDF]"
-              variant="accent"
-              size="md"
-              rounded="xl"
-              icon={<FileText size={14} className="text-theme-accent" />}
-              iconPosition="left"
-              className="font-mono min-h-[44px]"
-            />
-          </MagneticButton>
+            <span className="h-1.5 w-1.5 rounded-full bg-theme-accent/80 flex-shrink-0" />
+            <span>Scroll to explore ↓</span>
+          </button>
         </div>
       </div>
     </section>

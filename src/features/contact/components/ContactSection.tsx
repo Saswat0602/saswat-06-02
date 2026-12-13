@@ -42,7 +42,7 @@ const TOPIC_PRESETS: TopicPreset[] = [
   },
   {
     id: "ai-agents",
-    label: "AI Systems",
+    label: "GenAI",
     subject: "Agentic AI & RAG Collaboration",
     starterBody:
       "Hi Saswat,\n\nI am interested in collaborating on LLM copilots, RAG pipelines, or agent workflows.\n\nProject Scope: \n\nBest regards,",
@@ -178,12 +178,12 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
             </a>
           </div>
 
-          {/* Clean Action Row: Single balanced 3-up row on mobile, compact pills on desktop */}
-          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 mb-6 sm:mb-7">
+          {/* Clean Borderless Utility Actions (Zero Box Grid, Single Row on Mobile) */}
+          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 mb-5 sm:mb-6">
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-theme-border bg-theme-surface/70 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors cursor-pointer min-h-[40px]"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full border border-theme-border bg-theme-surface/60 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors cursor-pointer min-h-[36px]"
             >
               {copiedEmail ? (
                 <>
@@ -203,28 +203,30 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 text-xs font-mono text-emerald-400 transition-colors min-h-[40px]"
+              className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors py-1.5 min-h-[36px] whitespace-nowrap"
             >
               <MessageCircle size={13} className="flex-shrink-0" />
               <span>WhatsApp</span>
+              <ArrowUpRight size={12} className="opacity-70" />
             </a>
 
             <a
               href="/resume"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-theme-border bg-theme-surface/70 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors min-h-[40px]"
+              className="inline-flex items-center gap-1 text-xs font-mono text-theme-secondary hover:text-theme-accent transition-colors py-1.5 min-h-[36px] whitespace-nowrap"
             >
               <FileText size={13} className="text-theme-accent flex-shrink-0" />
               <span>Resume</span>
+              <ArrowUpRight size={12} className="text-theme-muted" />
             </a>
           </div>
 
           {/* Clean Inline Links & Location */}
-          <div className="pt-4 border-t border-theme-border/60 flex flex-wrap items-center justify-between sm:justify-start gap-x-4 sm:gap-x-5 gap-y-2 text-xs font-mono text-theme-muted">
+          <div className="pt-4 border-t border-theme-border/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-theme-muted">
             <a
               href={`tel:${userData.about.phone}`}
-              className="hover:text-theme-primary transition-colors"
+              className="hover:text-theme-primary transition-colors py-0.5"
             >
               {userData.about.phone}
             </a>
@@ -232,7 +234,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href="https://github.com/Saswat0602"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-theme-primary transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-theme-primary transition-colors py-0.5"
             >
               <GithubIcon size={13} className="text-theme-accent" />
               <span>GitHub</span>
@@ -241,7 +243,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href="https://www.linkedin.com/in/saswat0602"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-theme-primary transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-theme-primary transition-colors py-0.5"
             >
               <LinkedinIcon size={13} className="text-theme-accent" />
               <span>LinkedIn</span>
@@ -258,7 +260,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
             type="button"
             onClick={() => setDraftOpenMobile((v) => !v)}
             aria-expanded={draftOpenMobile}
-            className="md:hidden w-full flex items-center justify-between py-3 border-t border-b border-theme-border/70 text-xs font-mono font-semibold text-theme-primary min-h-[44px] cursor-pointer"
+            className="md:hidden w-full flex items-center justify-between py-3.5 border-t border-b border-theme-border/70 text-xs font-mono font-semibold text-theme-primary min-h-[46px] cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <Mail size={14} className="text-theme-accent" />
@@ -274,11 +276,11 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
 
           <div
             className={`${
-              draftOpenMobile ? "block mt-4" : "hidden"
-            } md:block rounded-2xl border border-theme-border/70 bg-theme-surface/50 p-4 sm:p-6`}
+              draftOpenMobile ? "block pt-4" : "hidden"
+            } md:block md:rounded-2xl md:border md:border-theme-border/70 md:bg-theme-surface/50 md:p-6`}
           >
-            {/* Topic Selector Pills */}
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            {/* Topic Selector Pills: Guaranteed Single-Row Fit on Mobile Without Clipping */}
+            <div className="flex items-center justify-between sm:justify-start sm:flex-wrap gap-1 sm:gap-1.5 pb-2.5 mb-3.5 border-b border-theme-border/50 md:border-0 md:pb-0 md:mb-4">
               {TOPIC_PRESETS.map((topic) => {
                 const isSelected = selectedTopicId === topic.id;
                 return (
@@ -286,7 +288,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
                     key={topic.id}
                     type="button"
                     onClick={() => handleSelectTopic(topic)}
-                    className={`px-3 py-1.5 rounded-lg text-[11px] font-mono transition-colors cursor-pointer ${
+                    className={`whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-theme-accent text-white dark:text-zinc-950 font-semibold"
                         : "text-theme-secondary hover:text-theme-primary hover:bg-theme-surface-elevated"
@@ -298,15 +300,15 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               })}
             </div>
 
-            {/* Subject */}
-            <input
+            {/* Subject (wrapping textarea prevents horizontal clipping on narrow screens) */}
+            <textarea
               id="contact-subject"
               name="subject"
-              type="text"
+              rows={draftSubject.length > 32 ? 2 : 1}
               aria-label="Email subject"
               value={draftSubject}
               onChange={(e) => setDraftSubject(e.target.value)}
-              className="w-full bg-transparent text-sm font-mono font-semibold text-theme-primary focus:outline-none border-b border-theme-border/60 pb-2.5 mb-3 focus:border-theme-accent transition-colors"
+              className="w-full bg-transparent text-sm font-mono font-semibold text-theme-primary focus:outline-none border-b border-theme-border/60 pb-2.5 mb-3 focus:border-theme-accent transition-colors resize-none leading-snug"
             />
 
             {/* Message */}
@@ -327,10 +329,10 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
                 label="Send Email"
                 variant="primary"
                 size="md"
-                rounded="xl"
+                rounded="full"
                 icon={<Mail size={14} />}
                 iconPosition="left"
-                className="font-mono text-xs font-bold min-h-[42px]"
+                className="font-mono text-xs font-bold min-h-[42px] px-5"
               />
 
               <button

@@ -74,6 +74,8 @@ export interface CompanionHomeDockProps {
   setSoundOn: Dispatch<SetStateAction<boolean>>;
   onResetStage: () => void;
   say: (text: string, holdMs?: number, silent?: boolean) => void;
+  dockCollapsed?: boolean;
+  onDockCollapsedChange?: (collapsed: boolean) => void;
 }
 
 export function CompanionHomeDock({
@@ -125,9 +127,16 @@ export function CompanionHomeDock({
   setSoundOn,
   onResetStage,
   say,
+  dockCollapsed: controlledDockCollapsed,
+  onDockCollapsedChange,
 }: CompanionHomeDockProps) {
   const [openDrawer, setOpenDrawer] = useState<HomeDrawerTab>(null);
-  const [dockCollapsed, setDockCollapsed] = useState(true);
+  const [uncontrolledDockCollapsed, setUncontrolledDockCollapsed] = useState(true);
+  const dockCollapsed = controlledDockCollapsed ?? uncontrolledDockCollapsed;
+  const setDockCollapsed = (next: boolean) => {
+    setUncontrolledDockCollapsed(next);
+    onDockCollapsedChange?.(next);
+  };
 
   const toggleDrawer = (tab: Exclude<HomeDrawerTab, null>) => {
     setDockCollapsed(false);

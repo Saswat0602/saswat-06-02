@@ -31,6 +31,7 @@ export interface CompanionRigSvgProps {
   onPokeKey: () => void;
   onHighFive?: () => void;
   initialTransform?: string;
+  compactHidden?: boolean;
 }
 
 export function CompanionRigSvg({
@@ -52,6 +53,7 @@ export function CompanionRigSvg({
   onPokeKey,
   onHighFive,
   initialTransform = "translate3d(500px, 380px, 0) translate(-50%, -50%)",
+  compactHidden = false,
 }: CompanionRigSvgProps) {
   const charStyle = styleMeta.id;
   const displayMood = activeMoodMeta.id;
@@ -90,7 +92,11 @@ export function CompanionRigSvg({
     <div
       data-mochi-el="charWrap"
       data-mochi-rig
-      className="pointer-events-auto absolute left-0 top-0 z-[45] w-[216px] h-[216px] will-change-transform touch-none outline-none"
+      className={`absolute left-0 top-0 z-[45] w-[216px] h-[216px] will-change-transform touch-none outline-none max-sm:transition-[opacity,visibility] max-sm:duration-200 ${
+        compactHidden
+          ? "max-sm:opacity-0 max-sm:invisible max-sm:pointer-events-none sm:pointer-events-auto"
+          : "pointer-events-auto"
+      }`}
       style={{ transform: initialTransform }}
     >
       <svg

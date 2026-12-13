@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCompanionEngine } from "../hooks/useCompanionEngine";
 import { useCompanionReaction } from "../context/CompanionReactionContext";
 import { CompanionRigSvg } from "./CompanionRigSvg";
@@ -12,9 +12,11 @@ export function CompanionCornerWidget() {
   const { hoverTarget, lastCue } = useCompanionReaction();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const fxCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [dockCollapsed, setDockCollapsed] = useState(true);
 
   const {
     isDark,
+    homeTucked,
     ui,
     charStyle,
     accessory,
@@ -232,6 +234,7 @@ export function CompanionCornerWidget() {
         onNextDevJoke={triggerDevJoke}
         focusSecondsLeft={focusSecondsLeft}
         onStopFocus={() => setFocusSecondsLeft(null)}
+        compactHidden={homeTucked && dockCollapsed}
       />
 
       <CompanionRigSvg
@@ -254,9 +257,12 @@ export function CompanionCornerWidget() {
         onPokeKey={() => handleBodyPoke("belly")}
         onHighFive={triggerHighFive}
         initialTransform="translate3d(calc(100vw - 96px), calc(100vh - 48px), 0) translate(-50%, -50%) scale(0.76)"
+        compactHidden={homeTucked && dockCollapsed}
       />
 
       <CompanionHomeDock
+        dockCollapsed={dockCollapsed}
+        onDockCollapsedChange={setDockCollapsed}
         ui={ui}
         charStyle={charStyle}
         styleMeta={styleMeta}

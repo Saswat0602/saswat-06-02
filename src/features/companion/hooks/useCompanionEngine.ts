@@ -691,6 +691,7 @@ export function useCompanionEngine(options: UseCompanionEngineOptions) {
     isDark,
     toggleTheme,
     ui,
+    homeTucked,
     viewMode,
     setViewMode,
     charStyle,
