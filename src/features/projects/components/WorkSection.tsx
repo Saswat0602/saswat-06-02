@@ -17,6 +17,7 @@ import {
   Compass,
   Package,
   ChevronDown,
+  FlipHorizontal,
 } from "lucide-react";
 import { userData } from "@/lib/data";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -26,12 +27,25 @@ import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
 import { SpecSheetFlipCard, HoverRollText } from "@/components/ui/motion";
 
 const END_BUFFER_PX = 200;
+const CARD_HEIGHT_CLASS = "h-[54vh] min-h-[420px] max-h-[476px]";
+const PROJECT_CARD_WIDTH_CLASS = "w-[86vw] lg:w-[82vw] max-w-[860px]";
+const EXPLORE_CARD_WIDTH_CLASS = "w-[320px] lg:w-[340px]";
 const FEATURED_SLUGS = [
   "orbito",
   "ai-learning-platform",
   "oryn-ui",
   "shomes",
 ] as const;
+
+function formatHeadlineMetrics(metrics?: string): string {
+  if (!metrics) return "";
+  return metrics
+    .split("•")
+    .map((segment) => segment.trim())
+    .filter(Boolean)
+    .slice(0, 2)
+    .join(" • ");
+}
 
 export function WorkSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -145,7 +159,7 @@ export function WorkSection() {
                       Selected{" "}
                       <span className="text-theme-accent">Production Systems</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-theme-secondary mt-1 font-light max-w-xl">
+                    <p className="text-xs sm:text-sm text-theme-secondary mt-1.5 font-light max-w-2xl text-pretty">
                       Scroll vertically to inspect live architecture, multi-modal avatar pipelines, and agentic copilots.
                     </p>
                   </div>
@@ -175,187 +189,217 @@ export function WorkSection() {
                 }}
                 className="flex gap-7 w-max items-stretch will-change-transform"
               >
-                {projects.map((project, index) => (
-                  <SpecSheetFlipCard
-                    key={project.slug || project.project_name}
-                    className="flex-shrink-0 w-[76vw] max-w-[820px] h-[54vh] min-h-[410px] max-h-[490px]"
-                    flipButtonLabel="Specs"
-                    front={
-                      <SpotlightCard
-                        as="article"
-                        onMouseEnter={() =>
-                          notifyHover(
-                            "projects",
-                            project.metrics ||
-                              `Inspecting ${project.project_name.split(" — ")[0]}!`
-                          )
-                        }
-                        onMouseLeave={() => notifyHover(null)}
-                        className="relative w-full h-full rounded-2xl overflow-hidden border border-theme-border bg-theme-surface group flex flex-col justify-between p-6 lg:p-7 shadow-lg transition-colors duration-300 hover:border-theme-accent"
-                      >
-                        {/* Top Metadata Strip (Clear of Specs flip toggle at top-right) */}
-                        <div className="flex items-center justify-between border-b border-theme-border/60 pb-3.5 pr-20">
-                          <div className="flex items-center gap-2.5">
-                            <span className="text-xs font-mono font-bold text-theme-accent bg-theme-accent-subtle px-2.5 py-1 rounded-md border border-theme-border">
-                              0{index + 1}
-                            </span>
-                            <span className="text-[11px] font-mono uppercase tracking-wider text-theme-muted">
-                              {project.category}
-                            </span>
-                          </div>
+                {projects.map((project, index) => {
+                  const headlineMetrics = formatHeadlineMetrics(project.metrics);
+                  const hasExternalLinks = Boolean(
+                    project.code_link || project.npm_link || project.demo_link
+                  );
 
-                          <div className="flex items-center gap-2">
-                            {project.code_link && (
-                              <GitHubRepoBadge repoUrl={project.code_link} />
-                            )}
-                            {project.npm_link && (
-                              <a
-                                href={project.npm_link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all text-xs font-mono"
-                                title="View on npm"
-                              >
-                                <Package size={11} />
-                                <span>npm</span>
-                              </a>
-                            )}
-                            {project.demo_link && (
-                              <a
-                                href={project.demo_link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-theme-border bg-theme-accent-subtle text-theme-accent hover:brightness-125 transition-all text-xs font-mono"
-                              >
-                                <ExternalLink size={11} />
-                                <span>Demo</span>
-                              </a>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Two-Column Showcase: Specs + Framed Real Product Visual */}
-                        <div className="grid grid-cols-12 gap-6 my-auto items-center py-2">
-                          <div className="col-span-5 flex flex-col justify-center min-w-0">
-                            {project.metrics && (
-                              <div className="inline-flex max-w-full items-center gap-1.5 px-2.5 py-1 rounded-md bg-theme-accent-subtle border border-theme-border text-[10.5px] font-mono text-theme-accent mb-2.5 font-medium w-fit">
-                                <Sparkles size={10} className="flex-shrink-0" />
-                                <span className="truncate">{project.metrics}</span>
-                              </div>
-                            )}
-
-                            <h3 className="text-xl lg:text-2xl font-bold font-sans text-theme-primary mb-2 leading-tight group-hover:text-theme-accent transition-colors break-words">
-                              {project.project_name}
-                            </h3>
-
-                            <p className="text-xs lg:text-[13px] text-theme-secondary mb-4 line-clamp-3 leading-relaxed font-light">
-                              {project.description}
-                            </p>
-
-                            <div className="flex flex-wrap gap-1.5">
-                              {project.technologies.slice(0, 4).map((tech) => (
-                                <span
-                                  key={tech}
-                                  className="px-2 py-0.5 text-[10.5px] font-mono rounded-md bg-theme-surface-elevated border border-theme-border text-theme-secondary"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-
-                          <div className="col-span-7 h-[230px] lg:h-[260px] rounded-xl bg-theme-base border border-theme-border/80 overflow-hidden relative group/img shadow-inner">
-                            <Image
-                              src={project.image}
-                              alt={project.project_name}
-                              fill
-                              sizes="(max-width: 1280px) 45vw, 480px"
-                              className="object-cover object-top group-hover/img:scale-[1.03] transition-transform duration-500 ease-out"
-                            />
-                          </div>
-                        </div>
-
-                        {/* Footer Strip */}
-                        <div className="pt-3 border-t border-theme-border/60 flex items-center justify-between text-xs font-mono text-theme-muted">
-                          <span>{project.status || project.role}</span>
-                          <div className="flex items-center gap-4">
-                            <span>
-                              0{index + 1} / 0{projects.length}
-                            </span>
-                            <Link
-                              href={`/projects/${project.slug}`}
-                              className="inline-flex items-center gap-1 text-theme-accent hover:underline font-medium"
-                            >
-                              <HoverRollText text="Deep Dive" />
-                              <ArrowRight size={12} />
-                            </Link>
-                          </div>
-                        </div>
-                      </SpotlightCard>
-                    }
-                    back={
-                      <div className="flex flex-col justify-between h-full text-xs font-mono">
-                        <div>
-                          <h4 className="font-sans text-base sm:text-lg font-bold text-theme-primary mb-2 leading-tight">
-                            {project.project_name}
-                          </h4>
-
-                          <div className="p-3 rounded-xl bg-theme-base/70 border border-theme-border mb-3">
-                            <span className="text-[10px] text-theme-accent uppercase font-bold tracking-wider block mb-1">
-                              Architecture Breakdown
-                            </span>
-                            <p className="text-theme-secondary font-sans font-light leading-relaxed text-xs line-clamp-4">
-                              {project.long_description || project.description}
-                            </p>
-                          </div>
-
-                          <div className="space-y-1.5 mb-3 text-[11px]">
-                            <div className="flex items-center justify-between py-1 border-b border-theme-border/50">
-                              <span className="text-theme-muted">Domain</span>
-                              <span className="text-theme-primary font-semibold">
+                  return (
+                    <SpecSheetFlipCard
+                      key={project.slug || project.project_name}
+                      className={`flex-shrink-0 ${PROJECT_CARD_WIDTH_CLASS} ${CARD_HEIGHT_CLASS}`}
+                      front={({ flip, isFlipped }) => (
+                        <SpotlightCard
+                          as="article"
+                          onMouseEnter={() =>
+                            notifyHover(
+                              "projects",
+                              project.metrics ||
+                                `Inspecting ${project.project_name.split(" — ")[0]}!`
+                            )
+                          }
+                          onMouseLeave={() => notifyHover(null)}
+                          className="relative w-full h-full rounded-2xl overflow-hidden border border-theme-border bg-theme-surface group flex flex-col justify-between p-6 lg:p-7 shadow-lg transition-colors duration-300 hover:border-theme-accent"
+                        >
+                          {/* Top Metadata Strip (All controls aligned on a single baseline) */}
+                          <div className="flex items-center justify-between gap-3 border-b border-theme-border/60 pb-3.5">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="text-xs font-mono font-bold tabular-nums text-theme-accent bg-theme-accent-subtle px-2.5 py-1 rounded-md border border-theme-border flex-shrink-0">
+                                0{index + 1}
+                              </span>
+                              <span className="text-[11px] font-mono uppercase tracking-wider text-theme-muted truncate">
                                 {project.category}
                               </span>
                             </div>
-                            {project.metrics && (
-                              <div className="flex items-center justify-between py-1 border-b border-theme-border/50">
-                                <span className="text-theme-muted">Verified Telemetry</span>
-                                <span className="text-theme-accent font-semibold">
-                                  {project.metrics}
+
+                            <div className="flex items-center gap-2 flex-shrink-0">
+                              {project.code_link && (
+                                <GitHubRepoBadge repoUrl={project.code_link} />
+                              )}
+                              {project.npm_link && (
+                                <a
+                                  href={project.npm_link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={isFlipped ? -1 : undefined}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all text-xs font-mono"
+                                  title="View on npm"
+                                >
+                                  <Package size={11} />
+                                  <span>npm</span>
+                                </a>
+                              )}
+                              {project.demo_link && (
+                                <a
+                                  href={project.demo_link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={isFlipped ? -1 : undefined}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-theme-border bg-theme-accent-subtle text-theme-accent hover:brightness-125 transition-all text-xs font-mono"
+                                >
+                                  <ExternalLink size={11} />
+                                  <span>Demo</span>
+                                </a>
+                              )}
+                              {!hasExternalLinks && (
+                                <span className="inline-flex items-center px-2.5 py-1 rounded-lg border border-theme-border bg-theme-elevated text-xs font-mono text-theme-muted">
+                                  Proprietary
                                 </span>
-                              </div>
-                            )}
-                            <div className="flex flex-col py-1 border-b border-theme-border/50 gap-1">
-                              <span className="text-theme-muted">Production Tech Stack</span>
-                              <div className="flex flex-wrap gap-1 mt-0.5">
-                                {project.technologies.map((t) => (
+                              )}
+                              <button
+                                type="button"
+                                tabIndex={isFlipped ? -1 : undefined}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  flip();
+                                }}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-theme-border bg-theme-elevated hover:bg-theme-hover hover:border-theme-accent text-xs font-mono font-medium text-theme-secondary hover:text-theme-primary transition-colors active:scale-95 cursor-pointer"
+                                aria-label={`View Technical Specifications for ${project.project_name}`}
+                              >
+                                <FlipHorizontal size={12} className="text-theme-accent" />
+                                <span>Specs</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Balanced 50/50 Showcase: Narrative Specs + 16:10 Product Visual */}
+                          <div className="grid grid-cols-12 gap-6 lg:gap-7 my-auto items-center py-2">
+                            <div className="col-span-6 flex flex-col justify-center min-w-0">
+                              {headlineMetrics && (
+                                <div className="inline-flex max-w-full items-center gap-1.5 px-2.5 py-1 rounded-md bg-theme-accent-subtle border border-theme-border text-[10.5px] font-mono text-theme-accent mb-2.5 font-medium w-fit">
+                                  <Sparkles size={10} className="flex-shrink-0" />
+                                  <span>{headlineMetrics}</span>
+                                </div>
+                              )}
+
+                              <h3 className="text-xl lg:text-[22px] font-bold font-sans text-theme-primary mb-2 leading-snug group-hover:text-theme-accent transition-colors break-words">
+                                {project.project_name}
+                              </h3>
+
+                              <p className="text-xs lg:text-[13px] text-theme-secondary mb-4 line-clamp-4 leading-relaxed font-light">
+                                {project.description}
+                              </p>
+
+                              <div className="flex flex-wrap gap-1.5">
+                                {project.technologies.slice(0, 4).map((tech) => (
                                   <span
-                                    key={t}
-                                    className="px-1.5 py-0.5 rounded bg-theme-surface text-[10px] border border-theme-border text-theme-primary"
+                                    key={tech}
+                                    className="px-2 py-0.5 text-[10.5px] font-mono rounded-md bg-theme-elevated border border-theme-border text-theme-secondary"
                                   >
-                                    {t}
+                                    {tech}
                                   </span>
                                 ))}
                               </div>
                             </div>
+
+                            <div className="col-span-6 w-full aspect-[16/10] rounded-xl bg-theme-base border border-theme-border/80 overflow-hidden relative group/img shadow-inner">
+                              <Image
+                                src={project.image}
+                                alt={project.project_name}
+                                fill
+                                sizes="(max-width: 1280px) 42vw, 420px"
+                                className="object-cover object-top group-hover/img:scale-[1.03] transition-transform duration-500 ease-out"
+                              />
+                            </div>
+                          </div>
+
+                          {/* Footer Strip */}
+                          <div className="pt-3.5 border-t border-theme-border/60 flex items-center justify-between gap-4 text-xs font-mono text-theme-muted">
+                            <span className="truncate">{project.status || project.role}</span>
+                            <div className="flex items-center gap-4 flex-shrink-0">
+                              <span className="tabular-nums">
+                                0{index + 1} / 0{projects.length}
+                              </span>
+                              <Link
+                                href={`/projects/${project.slug}`}
+                                tabIndex={isFlipped ? -1 : undefined}
+                                className="inline-flex items-center gap-1 text-theme-accent hover:underline font-medium"
+                              >
+                                <HoverRollText text="Deep Dive" />
+                                <ArrowRight size={12} />
+                              </Link>
+                            </div>
+                          </div>
+                        </SpotlightCard>
+                      )}
+                      back={({ isFlipped }) => (
+                        <div className="flex flex-col justify-between h-full text-xs font-mono">
+                          <div>
+                            <h4 className="font-sans text-base sm:text-lg font-bold text-theme-primary mb-2.5 leading-tight">
+                              {project.project_name}
+                            </h4>
+
+                            <div className="p-3.5 rounded-xl bg-theme-base/70 border border-theme-border mb-3.5">
+                              <span className="text-[10px] text-theme-accent uppercase font-bold tracking-wider block mb-1">
+                                Architecture Breakdown
+                              </span>
+                              <p className="text-theme-secondary font-sans font-light leading-relaxed text-xs line-clamp-4">
+                                {project.long_description || project.description}
+                              </p>
+                            </div>
+
+                            <div className="space-y-1.5 mb-3 text-[11px]">
+                              <div className="flex items-center justify-between gap-4 py-1 border-b border-theme-border/50">
+                                <span className="text-theme-muted flex-shrink-0">Domain</span>
+                                <span className="text-theme-primary font-semibold text-right">
+                                  {project.category}
+                                </span>
+                              </div>
+                              {project.metrics && (
+                                <div className="flex items-center justify-between gap-4 py-1 border-b border-theme-border/50">
+                                  <span className="text-theme-muted flex-shrink-0">Verified Telemetry</span>
+                                  <span className="text-theme-accent font-semibold text-right">
+                                    {project.metrics}
+                                  </span>
+                                </div>
+                              )}
+                              <div className="flex flex-col py-1 border-b border-theme-border/50 gap-1.5">
+                                <span className="text-theme-muted">Production Tech Stack</span>
+                                <div className="flex flex-wrap gap-1">
+                                  {project.technologies.map((t) => (
+                                    <span
+                                      key={t}
+                                      className="px-1.5 py-0.5 rounded bg-theme-elevated text-[10px] border border-theme-border text-theme-primary"
+                                    >
+                                      {t}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-theme-border/60 flex items-center justify-between text-[11px]">
+                            <Link
+                              href={`/projects/${project.slug}`}
+                              tabIndex={isFlipped ? undefined : -1}
+                              className="text-theme-accent hover:underline flex items-center gap-1 font-sans font-medium"
+                            >
+                              Inspect Full Architecture &amp; Case Study <ArrowRight size={12} />
+                            </Link>
                           </div>
                         </div>
-
-                        <div className="pt-2 border-t border-theme-border flex items-center justify-between text-[11px]">
-                          <Link
-                            href={`/projects/${project.slug}`}
-                            className="text-theme-accent hover:underline flex items-center gap-1 font-sans font-medium"
-                          >
-                            Inspect Full Architecture &amp; Case Study <ArrowRight size={12} />
-                          </Link>
-                        </div>
-                      </div>
-                    }
-                  />
-                ))}
+                      )}
+                    />
+                  );
+                })}
 
                 {/* Explore All Card */}
-                <div className="flex-shrink-0 w-[320px] h-[54vh] min-h-[410px] max-h-[490px] rounded-2xl border border-dashed border-theme-border bg-theme-surface/60 flex flex-col items-center justify-center gap-5 p-7 text-center group hover:border-theme-accent transition-all duration-300">
-                  <div className="w-14 h-14 rounded-2xl border border-theme-border bg-theme-surface-elevated flex items-center justify-center text-theme-accent group-hover:scale-110 transition-transform">
+                <div
+                  className={`flex-shrink-0 ${EXPLORE_CARD_WIDTH_CLASS} ${CARD_HEIGHT_CLASS} rounded-2xl border border-dashed border-theme-border bg-theme-surface/60 flex flex-col items-center justify-center gap-5 p-6 lg:p-7 text-center group hover:border-theme-accent transition-all duration-300`}
+                >
+                  <div className="w-14 h-14 rounded-2xl border border-theme-border bg-theme-elevated flex items-center justify-center text-theme-accent group-hover:scale-110 transition-transform">
                     <Layers size={22} />
                   </div>
 
@@ -363,7 +407,7 @@ export function WorkSection() {
                     <h3 className="text-xl font-bold font-sans text-theme-primary mb-2">
                       Explore All Work
                     </h3>
-                    <p className="text-xs text-theme-secondary leading-relaxed font-light">
+                    <p className="text-xs text-theme-secondary leading-relaxed font-light max-w-[24ch] mx-auto">
                       Discover all {userData.Projects.length} shipped platforms, RAG pipelines, component libraries, and case studies.
                     </p>
                   </div>
