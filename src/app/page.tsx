@@ -10,12 +10,42 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Preloader } from "@/components/loaders";
 import { CompanionReactionProvider } from "@/features/companion/context/CompanionReactionContext";
 import { DeferredCompanionWidget } from "@/features/companion/components/DeferredCompanionWidget";
+import { siteConfig } from "@/config/site";
+import { userData } from "@/lib/data";
 
 export const revalidate = 300;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: userData.name,
+  jobTitle: "Software Engineer (SDE 1)",
+  worksFor: {
+    "@type": "Organization",
+    name: "NetTantra Technologies",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bhubaneswar",
+    addressRegion: "Odisha",
+    addressCountry: "IN",
+  },
+  url: siteConfig.url,
+  email: `mailto:${userData.about.email}`,
+  sameAs: siteConfig.socialLinks
+    .map((s) => s.href)
+    .filter((href) => href.startsWith("https://")),
+};
 
 export default function Home() {
   return (
     <Preloader>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <CompanionReactionProvider>
         <main className="bg-theme-base text-theme-primary min-h-screen transition-colors duration-300">
           {/* 1. Hero with Interactive 32px Dot Grid Drift & Direct Case-Study Entry */}

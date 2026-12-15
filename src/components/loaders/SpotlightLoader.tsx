@@ -154,6 +154,12 @@ export function SpotlightLoader({
             </div>
           </div>
         </button>
+
+        {/* GPU-composited portal expansion (zero layout shift on exit) */}
+        <div
+          aria-hidden="true"
+          className={`loading-portal ${clicked ? "loading-portal-open" : ""}`}
+        />
       </div>
     </>
   );

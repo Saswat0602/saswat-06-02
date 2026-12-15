@@ -197,8 +197,7 @@
   border-radius: 100px;
   background-color: #000;
   overflow: hidden;
-  transition: 0.8s ease-in-out;
-  transition-delay: 0.2s;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
   box-shadow: 0px 15px 25px 0px rgba(0, 0, 0, 0.25);
   display: flex;
   justify-content: center;
@@ -212,15 +211,31 @@
   outline-offset: 4px;
 }
 
-/* Iconic Expanding Portal Effect */
+/* GPU-Composited Expanding Portal Effect (prevents layout-shift CLS) */
 .loading-clicked {
-  transition-delay: 0ms !important;
-  transition-timing-function: cubic-bezier(0.33, 0.11, 1, 0.72) !important;
-  transform: scale(1);
-  min-width: calc(100vw + 5000px) !important;
-  border-radius: 5000px !important;
-  min-height: calc(100vh + 500px) !important;
-  box-shadow: none !important;
+  transform: scale(1.06);
+  opacity: 0;
+}
+
+.loading-portal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 120vmax;
+  height: 120vmax;
+  border-radius: 9999px;
+  background-color: #000;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0) scale(0);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.33, 0.11, 1, 0.72), opacity 0.25s ease-out;
+  will-change: transform, opacity;
+  z-index: 15;
+}
+
+.loading-portal.loading-portal-open {
+  transform: translate3d(-50%, -50%, 0) scale(1.25);
+  opacity: 1;
 }
 
 .loading-clicked .loading-button {
@@ -293,14 +308,14 @@
   width: 100%;
   max-width: var(--Lsize);
   top: 50%;
-  transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
   left: 55px;
   z-index: 9;
-  transform: translateY(-50%);
+  transform: translate3d(0, -50%, 0);
 }
 
 .loading-complete .loading-container {
-  max-width: 0px;
+  transform: translate3d(-12px, -50%, 0) scale(0.92);
   opacity: 0;
 }
 
@@ -438,6 +453,7 @@
   }
 
   .loading-wrap,
+  .loading-portal,
   .loading-container,
   .loading-content,
   .loading-content2 {
