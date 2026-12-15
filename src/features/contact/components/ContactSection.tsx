@@ -209,7 +209,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors py-1.5 min-h-[36px] whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-mono text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors py-1.5 min-h-[36px] whitespace-nowrap"
             >
               <MessageCircle size={13} className="flex-shrink-0" />
               <span>WhatsApp</span>
@@ -297,7 +297,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
                     className={`whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-theme-accent text-white dark:text-zinc-950 font-semibold"
-                        : "text-theme-secondary hover:text-theme-primary hover:bg-theme-surface-elevated"
+                        : "text-theme-secondary hover:text-theme-primary hover:bg-theme-elevated"
                     }`}
                   >
                     {topic.label}

@@ -23,6 +23,7 @@ const DevTerminalModal = dynamic(
 export function Navbar() {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [hasLoadedTerminal, setHasLoadedTerminal] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const { scrollYProgress } = useScroll();
   const progressScaleX = useSpring(scrollYProgress, {
@@ -49,6 +50,13 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const handleNavClick = (
     e?: React.MouseEvent<HTMLElement>,
     href: string = "/"
@@ -70,7 +78,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent pointer-events-none py-3.5 sm:py-4">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none py-3.5 sm:py-4 transition-colors duration-200 ${
+          isScrolled
+            ? "bg-gradient-to-b from-theme-base/95 via-theme-base/75 to-transparent backdrop-blur-[2px]"
+            : "bg-transparent"
+        }`}
+      >
         <motion.div
           aria-hidden="true"
           className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-theme-accent to-transparent origin-left pointer-events-none"

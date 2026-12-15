@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { LoaderProps } from "./types";
 
 export function CurtainLoader({
@@ -11,6 +11,7 @@ export function CurtainLoader({
 }: LoaderProps) {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   // Split name into first and last
   const parts = name.split(" ");
@@ -46,26 +47,32 @@ export function CurtainLoader({
     >
       {/* Background Curtain 1: Primary Layer */}
       <motion.div
-        initial={{ y: 0 }}
-        animate={{ y: isExiting ? "-100%" : 0 }}
+        initial={{ y: 0, opacity: 1 }}
+        animate={{
+          y: isExiting && !shouldReduceMotion ? "-100%" : 0,
+          opacity: isExiting && shouldReduceMotion ? 0 : 1,
+        }}
         transition={{
-          duration: 0.85,
+          duration: shouldReduceMotion ? 0.2 : 0.85,
           ease: [0.76, 0, 0.24, 1],
-          delay: 0.1,
+          delay: shouldReduceMotion ? 0 : 0.1,
         }}
         className="absolute inset-0 bg-theme-base z-[1]"
       />
 
       {/* Background Curtain 2: Secondary Accent Layer */}
       <motion.div
-        initial={{ y: 0 }}
-        animate={{ y: isExiting ? "-100%" : 0 }}
-        transition={{
-          duration: 0.85,
-          ease: [0.76, 0, 0.24, 1],
-          delay: 0.22,
+        initial={{ y: 0, opacity: 0.95 }}
+        animate={{
+          y: isExiting && !shouldReduceMotion ? "-100%" : 0,
+          opacity: isExiting && shouldReduceMotion ? 0 : 0.95,
         }}
-        className="absolute inset-0 bg-theme-surface z-[2] opacity-95"
+        transition={{
+          duration: shouldReduceMotion ? 0.2 : 0.85,
+          ease: [0.76, 0, 0.24, 1],
+          delay: shouldReduceMotion ? 0 : 0.22,
+        }}
+        className="absolute inset-0 bg-theme-surface z-[2]"
       >
         <div className="absolute inset-0 bg-theme-accent/10 opacity-60" />
       </motion.div>

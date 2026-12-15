@@ -60,7 +60,7 @@ export function TechStack() {
           </div>
 
           <p className="max-w-md text-xs sm:text-sm text-theme-secondary font-light leading-relaxed">
-            Move across any domain or capability to inspect production systems — zero borders, zero clicks.
+            Hover, tap, or tab across any capability to inspect production proof in context.
           </p>
         </div>
 

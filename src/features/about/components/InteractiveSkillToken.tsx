@@ -22,12 +22,14 @@ export function InteractiveSkillToken({
   onFocusSkill,
   onBlurSkill,
 }: InteractiveSkillTokenProps) {
-  const tokenRef = useRef<HTMLDivElement>(null);
+  const tokenRef = useRef<HTMLButtonElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const rectRef = useRef<DOMRect | null>(null);
   const decodeRafRef = useRef<number>(0);
   const magStateRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0 });
   const reducedMotionRef = useRef<boolean>(false);
+  const touchActivatedBeforeTapRef = useRef<boolean>(false);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   useEffect(() => {
     reducedMotionRef.current = window.matchMedia(
@@ -114,7 +116,7 @@ export function InteractiveSkillToken({
   }, []);
 
   const handlePointerMove = useCallback(
-    (e: PointerEvent<HTMLDivElement>) => {
+    (e: PointerEvent<HTMLButtonElement>) => {
       if (e.pointerType === "touch" || reducedMotionRef.current || !tokenRef.current) {
         return;
       }
@@ -155,19 +157,31 @@ export function InteractiveSkillToken({
   }, [name, resetMagnet]);
 
   return (
-    <div
+    <button
       ref={tokenRef}
-      tabIndex={0}
+      type="button"
       title={highlight}
+      aria-pressed={isFocused}
+      onPointerDown={(e) => {
+        lastPointerTypeRef.current = e.pointerType;
+        touchActivatedBeforeTapRef.current = e.pointerType === "touch" && isFocused;
+      }}
       onPointerMove={handlePointerMove}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       onFocus={handleEnter}
+      onClick={() => {
+        if (lastPointerTypeRef.current === "touch" && touchActivatedBeforeTapRef.current) {
+          onBlurSkill();
+          return;
+        }
+        handleEnter();
+      }}
       onBlur={() => {
         resetMagnet();
         onBlurSkill();
       }}
-      className={`group/skill relative inline-flex items-center gap-1.5 py-1.5 px-0.5 font-mono text-xs sm:text-[13px] font-medium cursor-default outline-none transition-[opacity,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/stream:opacity-30 hover:!opacity-100 focus-visible:!opacity-100 ${
+      className={`group/skill relative inline-flex items-center gap-1.5 py-2 px-1 font-mono text-xs sm:text-[13px] font-medium cursor-pointer bg-transparent border-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent rounded-md transition-[opacity,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/stream:opacity-30 hover:!opacity-100 focus-visible:!opacity-100 ${
         isFocused
           ? "text-theme-accent"
           : "text-theme-primary/90 hover:text-theme-accent"
@@ -235,6 +249,6 @@ export function InteractiveSkillToken({
             : "scale-x-0 group-hover/skill:scale-x-100"
         }`}
       />
-    </div>
+    </button>
   );
 }

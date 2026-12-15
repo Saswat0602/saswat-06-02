@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlipHorizontal } from 'lucide-react';
 
 export interface SpecSheetFrontControls {
@@ -27,9 +27,38 @@ export function SpecSheetFlipCard({
   flipButtonLabel = 'Specs',
 }: SpecSheetFlipCardProps) {
   const [flipped, setFlipped] = useState(false);
+  const [flipCount, setFlipCount] = useState(0);
+  const frontFaceRef = useRef<HTMLDivElement>(null);
+  const defaultFlipBtnRef = useRef<HTMLButtonElement>(null);
+  const backBtnRef = useRef<HTMLButtonElement>(null);
 
-  const flip = () => setFlipped(true);
-  const unflip = () => setFlipped(false);
+  const flip = useCallback(() => {
+    setFlipCount((c) => c + 1);
+    setFlipped(true);
+  }, []);
+
+  const unflip = useCallback(() => {
+    setFlipCount((c) => c + 1);
+    setFlipped(false);
+  }, []);
+
+  useEffect(() => {
+    if (flipCount === 0) return;
+    const rafId = requestAnimationFrame(() => {
+      if (flipped) {
+        backBtnRef.current?.focus({ preventScroll: true });
+      } else {
+        const restoreTarget =
+          defaultFlipBtnRef.current ??
+          frontFaceRef.current?.querySelector<HTMLElement>(
+            'button[aria-label*="Technical Specifications"]'
+          );
+        restoreTarget?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [flipped, flipCount]);
+
   const usesCustomFrontControls = typeof front === 'function';
 
   return (
@@ -45,7 +74,9 @@ export function SpecSheetFlipCard({
       >
         {/* Front Face */}
         <div
+          ref={frontFaceRef}
           aria-hidden={flipped}
+          inert={flipped}
           className={`h-full w-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] ${
             flipped ? 'pointer-events-none' : 'pointer-events-auto'
           }`}
@@ -53,6 +84,7 @@ export function SpecSheetFlipCard({
           {typeof front === 'function' ? front({ flip, isFlipped: flipped }) : front}
           {!usesCustomFrontControls && (
             <button
+              ref={defaultFlipBtnRef}
               type="button"
               tabIndex={flipped ? -1 : 0}
               onClick={(e) => {
@@ -71,6 +103,7 @@ export function SpecSheetFlipCard({
         {/* Back Face (Technical Spec Sheet) */}
         <div
           aria-hidden={!flipped}
+          inert={!flipped}
           className={`absolute inset-0 h-full w-full overflow-hidden rounded-2xl border border-theme-border-strong bg-theme-surface p-6 lg:p-7 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] shadow-xl flex flex-col justify-between ${
             flipped ? 'pointer-events-auto z-20' : 'pointer-events-none z-0'
           }`}
@@ -83,6 +116,7 @@ export function SpecSheetFlipCard({
               </span>
             </div>
             <button
+              ref={backBtnRef}
               type="button"
               tabIndex={flipped ? 0 : -1}
               onClick={(e) => {

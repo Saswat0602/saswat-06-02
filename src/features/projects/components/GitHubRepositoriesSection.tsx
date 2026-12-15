@@ -105,7 +105,7 @@ export function GitHubRepositoriesSection({ preview = false }: GitHubRepositorie
                 href={curated.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col justify-between p-5 rounded-2xl border border-theme-border/80 bg-theme-surface/90 hover:bg-theme-surface-elevated hover:border-theme-accent/60 transition-all duration-300 shadow-sm hover:shadow-md"
+                className="group relative flex flex-col justify-between p-5 rounded-2xl border border-theme-border/80 bg-theme-surface/90 hover:bg-theme-elevated hover:border-theme-accent/60 transition-all duration-300 shadow-sm hover:shadow-md"
               >
                 <div>
                   {/* Top: Icon + Name + Stars */}

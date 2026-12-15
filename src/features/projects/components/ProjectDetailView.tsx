@@ -92,7 +92,7 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
                 href={project.npm_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-mono font-semibold transition-all w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-red-600/30 dark:border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 hover:bg-red-500/20 text-xs font-mono font-semibold transition-all w-full sm:w-auto"
               >
                 <Package size={14} />
                 <span>npm Package</span>

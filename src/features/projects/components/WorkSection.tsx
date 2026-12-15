@@ -235,7 +235,7 @@ export function WorkSection() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   tabIndex={isFlipped ? -1 : undefined}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all text-xs font-mono"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-600/30 dark:border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 hover:bg-red-500/20 transition-all text-xs font-mono"
                                   title="View on npm"
                                 >
                                   <Package size={11} />
@@ -563,7 +563,7 @@ export function WorkSection() {
                             href={project.npm_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-red-400 hover:underline"
+                            className="inline-flex items-center gap-1 text-red-700 dark:text-red-400 hover:underline"
                           >
                             <Package size={11} />
                             <span>npm</span>
