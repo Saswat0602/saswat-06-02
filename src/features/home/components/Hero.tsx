@@ -52,7 +52,7 @@ export function Hero() {
   }, []);
 
   const coreCompetencies = [
-    { label: "Full Stack (Next.js 15 / React 19 / Node)", icon: Layers },
+    { label: "Full Stack (Next.js / React 19 / Node)", icon: Layers },
     { label: "Mobile Applications (React Native)", icon: Smartphone },
     { label: "Agent & AI Integration (GenAI)", icon: Workflow },
     { label: "AWS Bedrock & Enterprise RAG", icon: Cpu },

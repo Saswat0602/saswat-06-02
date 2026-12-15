@@ -25,6 +25,7 @@ import { GitHubRepoBadge } from "./GitHubRepoBadge";
 import { useCompanionReactionDispatch } from "@/features/companion/context/CompanionReactionContext";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
 import { SpecSheetFlipCard, HoverRollText } from "@/components/ui/motion";
+import { hasDistinctDemoLink } from "../utils";
 
 const END_BUFFER_PX = 200;
 const CARD_HEIGHT_CLASS = "h-[54vh] min-h-[420px] max-h-[476px]";
@@ -191,8 +192,9 @@ export function WorkSection() {
               >
                 {projects.map((project, index) => {
                   const headlineMetrics = formatHeadlineMetrics(project.metrics);
+                  const showDemoLink = hasDistinctDemoLink(project);
                   const hasExternalLinks = Boolean(
-                    project.code_link || project.npm_link || project.demo_link
+                    project.code_link || project.npm_link || showDemoLink
                   );
 
                   return (
@@ -240,7 +242,7 @@ export function WorkSection() {
                                   <span>npm</span>
                                 </a>
                               )}
-                              {project.demo_link && (
+                              {showDemoLink && project.demo_link && (
                                 <a
                                   href={project.demo_link}
                                   target="_blank"
@@ -533,7 +535,7 @@ export function WorkSection() {
                         {project.code_link && (
                           <GitHubRepoBadge repoUrl={project.code_link} />
                         )}
-                        {project.demo_link && (
+                        {hasDistinctDemoLink(project) && project.demo_link && (
                           <a
                             href={project.demo_link}
                             target="_blank"

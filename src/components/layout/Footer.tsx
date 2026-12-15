@@ -54,13 +54,13 @@ export function Footer() {
 
           <div className="flex items-center gap-4 sm:gap-5">
             <HoverRollLink
-              href="https://github.com/saswat0602"
+              href="https://github.com/Saswat0602"
               label="GitHub"
               target="_blank"
               className="hover:text-theme-primary transition-colors py-0.5"
             />
             <HoverRollLink
-              href="https://linkedin.com/in/saswat0602"
+              href="https://www.linkedin.com/in/saswat0602"
               label="LinkedIn"
               target="_blank"
               className="hover:text-theme-primary transition-colors py-0.5"

@@ -25,3 +25,16 @@ export function getProjectsByCategory(category: string): ProjectData[] {
     (p) => p.category.toLowerCase().includes(category.toLowerCase())
   );
 }
+
+/**
+ * Returns true only when a project's demo URL points to a live deployment
+ * distinct from its source code repository URL.
+ */
+export function hasDistinctDemoLink(
+  project: Pick<ProjectData, "demo_link" | "code_link">
+): boolean {
+  const demo = project.demo_link?.trim();
+  if (!demo) return false;
+  const code = project.code_link?.trim();
+  return !code || demo !== code;
+}

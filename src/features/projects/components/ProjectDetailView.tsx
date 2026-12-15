@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
+import { hasDistinctDemoLink } from "../utils";
 
 interface ProjectDetailViewProps {
   project: ProjectData;
@@ -27,7 +28,7 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
       ? allProjects[currentIndex + 1]
       : allProjects[0];
 
-  const hasDistinctDemo = Boolean(project.demo_link && project.demo_link !== project.code_link);
+  const hasDistinctDemo = hasDistinctDemoLink(project);
 
   return (
     <article className="w-full min-h-screen pt-20 pb-12 sm:pt-24 sm:pb-16 px-4 sm:px-6 md:px-8 bg-theme-base text-theme-primary transition-colors duration-300 max-w-full overflow-hidden">
@@ -102,7 +103,7 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
               />
             )}
 
-            {!project.demo_link && !project.code_link && !project.npm_link && (
+            {!hasDistinctDemo && !project.code_link && !project.npm_link && (
               <div className="inline-flex items-center gap-2 text-xs font-mono text-theme-muted">
                 <span className="w-2 h-2 rounded-full bg-theme-accent/80" />
                 <span>{project.status || "Proprietary Production System"}</span>

@@ -183,10 +183,10 @@ const userData: UserData = {
         title: "Full Stack & Web Engineering",
         subtitle: "Type-Safe Architecture, Server Components & Microservices",
         description:
-          "End-to-end full stack development crafting high-performance frontends with Next.js 15 and React 19 alongside resilient Node.js, Python FastAPI, and Express backend services.",
+          "End-to-end full stack development crafting high-performance frontends with Next.js 15/16 and React 19 alongside resilient Node.js, Python FastAPI, and Express backend services.",
         skills: [
-          { name: "Next.js 15 & React 19", highlight: "App Router, Server Actions & streaming SSR" },
-          { name: "TypeScript & JavaScript", highlight: "Strict type safety, ESNext patterns & zero runtime bugs" },
+          { name: "Next.js & React 19", highlight: "App Router, Server Actions & streaming SSR" },
+          { name: "TypeScript & JavaScript", highlight: "Strict type safety, discriminated unions & compile-time contract checks" },
           { name: "Python FastAPI", highlight: "High-throughput asynchronous AI & microservice endpoints" },
           { name: "Node.js & Express.js", highlight: "Event-driven architecture & resilient REST APIs" },
           { name: "Shadow DOM SDKs", highlight: "Zero-dependency client embeddable copilot widgets" },
@@ -235,7 +235,7 @@ const userData: UserData = {
       slug: "orbito",
       project_name: "Orbito — AI Project & Task Management Platform",
       code_link: "https://github.com/Saswat0602/Orbito",
-      demo_link: "https://github.com/Saswat0602/Orbito",
+      demo_link: "",
       role: "Platform Architect",
       status: "Turborepo Monorepo • NestJS + Next.js 16",
       description:
@@ -333,10 +333,10 @@ const userData: UserData = {
     {
       slug: "reviewsage-ai",
       project_name: "ReviewSage AI — Autonomous Deep Research Agent",
-      code_link: "https://github.com/Saswat0602/research-agent",
-      demo_link: "https://github.com/Saswat0602/research-agent",
+      code_link: "",
+      demo_link: "",
       role: "AI Systems Architect",
-      status: "Open Source • API (:3001) + Next.js (:3002)",
+      status: "Multi-Agent System • Private Repository",
       description:
         "State-driven multi-agent research platform built on LangGraph.js, Google Gemini, and local Ollama. Features autonomous search planning, SSRF-safe hybrid web/RAG retrieval, deterministic citation verification, and durable PostgreSQL checkpoints.",
       long_description:
@@ -478,10 +478,10 @@ const userData: UserData = {
     {
       slug: "foodshare-network",
       project_name: "FoodShare Network",
-      code_link: "https://github.com/Saswat0602/FoodShare-Network",
-      demo_link: "https://github.com/Saswat0602/FoodShare-Network",
+      code_link: "",
+      demo_link: "",
       role: "Mobile & Fullstack Developer",
-      status: "Open Source • GitHub",
+      status: "Full-Stack Web & Mobile",
       description:
         "A comprehensive food sharing and redistribution platform connecting donors, recipients, and volunteers with smart scheduling, impact analytics, real-time tracking, and role-based route security.",
       long_description:
@@ -514,7 +514,7 @@ const userData: UserData = {
       slug: "attendance-app",
       project_name: "Attendance Management App",
       code_link: "https://github.com/Saswat0602/attendance-app",
-      demo_link: "https://github.com/Saswat0602/attendance-app",
+      demo_link: "",
       role: "Fullstack Developer",
       status: "Open Source • Next.js App",
       description:
@@ -547,9 +547,9 @@ const userData: UserData = {
       slug: "spotify-music-app",
       project_name: "Spotify-Music-App",
       code_link: "https://github.com/Saswat0602/spotify-clone",
-      demo_link: "https://spotify-clone-ek3u.vercel.app/",
+      demo_link: "",
       role: "Fullstack Developer",
-      status: "Live on Vercel",
+      status: "Open Source • GitHub",
       description:
         "High-fidelity music streaming application with responsive dark UI, dynamic queue management, and Supabase integration.",
       long_description:
@@ -563,14 +563,14 @@ const userData: UserData = {
         "Supabase",
         "TypeScript",
       ],
-      metrics: "Live Production Demo • Supabase Authentication • Responsive UI",
+      metrics: "Open Source • Supabase Authentication • Responsive UI",
       architecture: [
         "Audio Playback Engine: Seamless track transitions and volume management",
         "Progressive Media Streaming: Progressive chunk buffering for instant track start",
         "Centralized Redux Store: Deterministic playback queue and state synchronization",
       ],
       highlights: [
-        "Deployed live on Vercel with responsive mobile and desktop layouts",
+        "Responsive mobile and desktop layouts engineered with Tailwind CSS",
         "Implemented user authentication and liked songs persistence in Supabase",
         "Smooth interactive playback bar with live progress seeking",
       ],
@@ -579,9 +579,9 @@ const userData: UserData = {
       slug: "zoom-clone-app",
       project_name: "Zoom-Clone-App",
       code_link: "https://github.com/Saswat0602/zoom-clone",
-      demo_link: "https://zoom-clone-next-ten.vercel.app/",
+      demo_link: "",
       role: "Fullstack & WebRTC Developer",
-      status: "Live on Vercel",
+      status: "Open Source • GitHub",
       description:
         "Real-time video conferencing platform with WebRTC peer-to-peer audio/video mesh, Socket.io signaling, instant in-meeting messaging, and screen sharing.",
       long_description:
@@ -596,14 +596,14 @@ const userData: UserData = {
         "Express.js",
         "Tailwind CSS",
       ],
-      metrics: "Live Production Demo • WebRTC Audio & Video • Socket.io",
+      metrics: "Open Source • WebRTC Audio & Video • Socket.io",
       architecture: [
         "WebRTC PeerConnection: Direct audio/video tracks between meeting peers",
         "Socket.io Signaling: Low-latency exchange of SDP offers, answers, and ICE candidates",
         "Screen Sharing Stream: Dynamic display media capture and track replacement",
       ],
       highlights: [
-        "Deployed live on Vercel with real-time multi-peer video rooms",
+        "Real-time multi-peer WebRTC video rooms with Socket.io signaling",
         "Built-in chat sidebar with live broadcast messaging across participants",
         "Responsive grid layout dynamically resizing based on participant count",
       ],
@@ -638,7 +638,6 @@ const userData: UserData = {
         "FFmpeg",
         "Docker",
       ],
-      logo: "/path_to_logo_image",
     },
     {
       title: "Junior Software Developer",
@@ -665,12 +664,12 @@ const userData: UserData = {
         "Socket.io",
         "Tailwind CSS",
       ],
-      logo: "/path_to_logo_image",
     },
   ],
   contact: {
     availability: "Available for Full-Time Roles & Freelance / Contract Projects (Worldwide Remote).",
-    message: ""
+    message:
+      "Available for full-time engineering roles and select freelance or contract builds. Reach out via email or WhatsApp—I typically reply within 24 hours.",
   },
   footer: {
     title: "Saswat Ranjan Mohanty",
@@ -694,7 +693,7 @@ const userData: UserData = {
       phone: "+91 91788 42947",
       availability: "Available for Full-Time & Freelance Projects",
     },
-    copyright: "© 2025 Saswat Ranjan Mohanty. All rights reserved.",
+    copyright: "© 2026 Saswat Ranjan Mohanty. All rights reserved.",
   },
 };
 

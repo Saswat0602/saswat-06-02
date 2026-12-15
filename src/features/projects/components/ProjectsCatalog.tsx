@@ -8,6 +8,7 @@ import { Search, ExternalLink, ArrowRight, Sparkles, Filter, Package } from "luc
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
+import { hasDistinctDemoLink } from "../utils";
 
 export function ProjectsCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -214,7 +215,7 @@ export function ProjectsCatalog() {
                     <GitHubRepoBadge repoUrl={project.code_link} />
                   )}
 
-                  {project.demo_link && (
+                  {hasDistinctDemoLink(project) && project.demo_link && (
                     <a
                       href={project.demo_link}
                       target="_blank"
@@ -239,9 +240,9 @@ export function ProjectsCatalog() {
                     </a>
                   )}
 
-                  {!project.code_link && !project.demo_link && !project.npm_link && (
+                  {!project.code_link && !hasDistinctDemoLink(project) && !project.npm_link && (
                     <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-theme-border bg-theme-surface-elevated text-theme-muted text-[10px] font-mono">
-                      Enterprise Architecture
+                      {project.status || "Architecture Case Study"}
                     </span>
                   )}
                 </div>
