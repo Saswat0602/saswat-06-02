@@ -11,6 +11,10 @@ import {
   Zap,
   Package,
   GitBranch,
+  Lock,
+  Target,
+  Scale,
+  FileCheck2,
 } from "lucide-react";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
@@ -141,6 +145,64 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
               </p>
             </section>
 
+            {/* Case Study Context: Problem, Audience & Ownership */}
+            {project.caseStudy && (
+              <section className="pt-8 border-t border-theme-border/60 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="p-4 sm:p-5 rounded-2xl border border-theme-border/70 bg-theme-surface/60">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-2">
+                    <Target size={13} />
+                    <span>Problem &amp; Audience</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed mb-2.5">
+                    {project.caseStudy.problem}
+                  </p>
+                  <p className="text-[11px] font-mono text-theme-muted">
+                    Audience: <span className="text-theme-primary">{project.caseStudy.audience}</span>
+                  </p>
+                </div>
+
+                <div className="p-4 sm:p-5 rounded-2xl border border-theme-border/70 bg-theme-surface/60">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-2">
+                    <CheckCircle2 size={13} />
+                    <span>Role &amp; Ownership</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed mb-2.5">
+                    {project.caseStudy.ownership}
+                  </p>
+                  {project.caseStudy.engagementContext && (
+                    <p className="text-[11px] font-mono text-theme-muted">
+                      Scope: <span className="text-theme-primary">{project.caseStudy.engagementContext}</span>
+                    </p>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* Key Architectural Tradeoffs */}
+            {project.caseStudy?.tradeoffs && project.caseStudy.tradeoffs.length > 0 && (
+              <section className="pt-8 border-t border-theme-border/60">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-4">
+                  <Scale size={13} />
+                  <span>Approach &amp; Tradeoffs</span>
+                </div>
+                <div className="flex flex-col gap-3.5">
+                  {project.caseStudy.tradeoffs.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-xl border border-theme-border/60 bg-theme-surface/40"
+                    >
+                      <h3 className="text-xs sm:text-sm font-semibold font-sans text-theme-primary mb-1">
+                        {item.decision}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed">
+                        {item.rationale}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Execution Pipeline / Layers (from README when available) */}
             {project.pipeline && project.pipeline.length > 0 && (
               <section className="pt-8 border-t border-theme-border/60">
@@ -201,6 +263,39 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
                     </li>
                   ))}
                 </ul>
+              </section>
+            )}
+
+            {/* Verification Scope & Confidentiality */}
+            {(project.caseStudy?.evidenceNote || project.caseStudy?.confidentialityNote) && (
+              <section className="pt-8 border-t border-theme-border/60 flex flex-col gap-3">
+                {project.caseStudy.evidenceNote && (
+                  <div className="p-4 rounded-xl border border-theme-border/60 bg-theme-surface/50 flex items-start gap-3">
+                    <FileCheck2 size={15} className="text-theme-accent mt-0.5 flex-shrink-0" />
+                    <div>
+                      <h2 className="text-[11px] font-mono uppercase tracking-wider text-theme-accent font-semibold mb-1">
+                        Measurement &amp; Verification Scope
+                      </h2>
+                      <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed">
+                        {project.caseStudy.evidenceNote}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {project.caseStudy.confidentialityNote && (
+                  <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 flex items-start gap-3">
+                    <Lock size={15} className="text-amber-400 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <h2 className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-semibold mb-1">
+                        Confidentiality Scope
+                      </h2>
+                      <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed">
+                        {project.caseStudy.confidentialityNote}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </section>
             )}
           </div>

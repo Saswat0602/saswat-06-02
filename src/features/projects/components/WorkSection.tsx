@@ -318,7 +318,11 @@ export function WorkSection() {
 
                           {/* Footer Strip */}
                           <div className="pt-3.5 border-t border-theme-border/60 flex items-center justify-between gap-4 text-xs font-mono text-theme-muted">
-                            <span className="truncate">{project.status || project.role}</span>
+                            <span className="truncate">
+                              {project.role && project.status
+                                ? `${project.role} · ${project.status}`
+                                : project.status || project.role}
+                            </span>
                             <div className="flex items-center gap-4 flex-shrink-0">
                               <span className="tabular-nums">
                                 0{index + 1} / 0{projects.length}
@@ -328,7 +332,7 @@ export function WorkSection() {
                                 tabIndex={isFlipped ? -1 : undefined}
                                 className="inline-flex items-center gap-1 text-theme-accent hover:underline font-medium"
                               >
-                                <HoverRollText text="Deep Dive" />
+                                <HoverRollText text="Case Study" />
                                 <ArrowRight size={12} />
                               </Link>
                             </div>
@@ -352,6 +356,14 @@ export function WorkSection() {
                             </div>
 
                             <div className="space-y-1.5 mb-3 text-[11px]">
+                              {project.role && (
+                                <div className="flex items-center justify-between gap-4 py-1 border-b border-theme-border/50">
+                                  <span className="text-theme-muted flex-shrink-0">Role</span>
+                                  <span className="text-theme-primary font-semibold text-right">
+                                    {project.role}
+                                  </span>
+                                </div>
+                              )}
                               <div className="flex items-center justify-between gap-4 py-1 border-b border-theme-border/50">
                                 <span className="text-theme-muted flex-shrink-0">Domain</span>
                                 <span className="text-theme-primary font-semibold text-right">

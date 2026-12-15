@@ -3,6 +3,21 @@ export interface ProjectPipelineStep {
   detail: string;
 }
 
+export interface ProjectTradeoff {
+  decision: string;
+  rationale: string;
+}
+
+export interface ProjectCaseStudy {
+  problem: string;
+  audience: string;
+  ownership: string;
+  engagementContext?: string;
+  tradeoffs?: ProjectTradeoff[];
+  evidenceNote?: string;
+  confidentialityNote?: string;
+}
+
 export interface ProjectData {
   slug: string;
   project_name: string;
@@ -20,6 +35,7 @@ export interface ProjectData {
   pipeline?: ProjectPipelineStep[];
   architecture?: string[];
   highlights?: string[];
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface ExperienceData {
@@ -239,7 +255,7 @@ const userData: UserData = {
       role: "Platform Architect",
       status: "Turborepo Monorepo • NestJS + Next.js 16",
       description:
-        "Production-grade enterprise task and project management platform with conversational AI task execution, in-app DOM browser automation, sub-millisecond WebSocket event broadcasting, and multi-view project canvas.",
+        "Production-grade enterprise task and project management platform with conversational AI task execution, in-app DOM browser automation, real-time WebSocket event broadcasting, and multi-view project canvas.",
       long_description:
         "Engineered with Clean Architecture and Domain-Driven Design (DDD) across a Turborepo monorepo (@orbito/backend in NestJS with 41 domain modules and 38 Prisma models / 20 enums, plus @orbito/frontend in Next.js 16). Combines a Linear-style keyboard-first interface with real-time WebSocket rooms (/events), conversational AI command execution via in-app DOM browser automation (browser-agent.ts), LexoRank Kanban, Gantt timelines, and bidirectional Jira & IMAP email-to-task pipelines.",
       image: "/projects/orbito.webp",
@@ -257,7 +273,7 @@ const userData: UserData = {
         "Docker",
         "Tailwind CSS",
       ],
-      metrics: "41 Domain Modules • 38 Prisma Models • Sub-ms WebSockets",
+      metrics: "41 Domain Modules • 38 Prisma Models • Live WebSocket Rooms",
       pipeline: [
         {
           label: "@orbito/backend (NestJS)",
@@ -269,7 +285,7 @@ const userData: UserData = {
         },
         {
           label: "Real-Time & Queues",
-          detail: "Sub-ms WebSocket /events rooms paired with BullMQ background automations and in-memory fallback.",
+          detail: "Real-time WebSocket /events rooms paired with BullMQ background automations and in-memory fallback.",
         },
         {
           label: "Enterprise Sync & Security",
@@ -287,6 +303,33 @@ const userData: UserData = {
         "Implemented bidirectional Jira synchronization guarded by strict SSRF and DNS pinning protections",
         "Engineered trigger-action workflow automations with BullMQ + Redis 7 and Swagger API docs",
       ],
+      caseStudy: {
+        problem:
+          "Engineering and operations teams often split work across disconnected Kanban boards, timelines, Jira backlogs, and manual browser workflows—causing context switching and stale state.",
+        audience: "Product engineering teams, tech leads, and operations managers running multi-sprint projects.",
+        ownership:
+          "Sole platform architect across the Turborepo monorepo—designed the Clean Architecture domain core, 41 NestJS modules, Prisma schema, Next.js 16 frontend, BullMQ automations, and in-app DOM agent.",
+        engagementContext: "Open-source full-stack architecture (public GitHub repository)",
+        tradeoffs: [
+          {
+            decision: "Clean Architecture & DDD module boundaries over rapid CRUD controllers",
+            rationale:
+              "Separated domain entities, value objects, and repositories across 41 NestJS modules so Jira sync, IMAP task intake, and AI command execution share uniform RBAC and validation.",
+          },
+          {
+            decision: "BullMQ + Redis 7 queues paired with an in-memory fallback",
+            rationale:
+              "Delivered durable background automation retries in production setups while keeping local evaluation zero-config without external queue infrastructure.",
+          },
+          {
+            decision: "SSRF subnet filtering and DNS pinning on outbound Jira/webhook requests",
+            rationale:
+              "Blocked loopback, private RFC 1918, and cloud metadata endpoints at the HTTP adapter boundary before dispatching outbound sync calls.",
+          },
+        ],
+        evidenceNote:
+          "Source code, 38-model Prisma schema, Clean Architecture modules, and Swagger specifications are publicly inspectable in the Orbito GitHub repository; runtime latency depends on host topology.",
+      },
     },
     {
       slug: "ai-learning-platform",
@@ -329,6 +372,30 @@ const userData: UserData = {
         "Engineered real-time interactive learning rooms with low-latency WebRTC audio/video and synchronized transcripts",
         "Architected scalable microservices with Python FastAPI, Next.js 15, PostgreSQL, and Redis caching",
       ],
+      caseStudy: {
+        problem:
+          "Manual curriculum scripting, multi-chapter lecture video rendering, and separate quiz authoring created multi-day bottlenecks for institutional educators.",
+        audience: "Institutional instructors, curriculum production teams, and enrolled learners.",
+        ownership:
+          "Lead Full-Stack & AI Engineer at NetTantra Technologies—architected the AWS Bedrock curriculum pipeline, HeyGen + FFmpeg distributed media workers, pgvector semantic index, and WebRTC interactive rooms.",
+        engagementContext: "Proprietary institutional platform (NetTantra Technologies)",
+        tradeoffs: [
+          {
+            decision: "Queue-driven chunked FFmpeg + HeyGen rendering instead of synchronous single-pass synthesis",
+            rationale:
+              "Prevented request timeouts on long lectures, isolated chapter failures for retries, and enabled parallel rendering across production batches.",
+          },
+          {
+            decision: "PostgreSQL + pgvector hybrid index over a standalone vector database",
+            rationale:
+              "Kept relational course permissions, chapter metadata, and vector embeddings in one transactional store without syncing two databases.",
+          },
+        ],
+        evidenceNote:
+          "Reported 60% batch turnaround cut across 100+ production batches reflects internal NetTantra delivery comparisons against the earlier manual video production workflow.",
+        confidentialityNote:
+          "Confidential client/institutional build: source repositories, live URLs, and proprietary media datasets cannot be shared publicly under NDA; architectural diagrams and screenshots are sanitized.",
+      },
     },
     {
       slug: "reviewsage-ai",
@@ -425,6 +492,28 @@ const userData: UserData = {
         "Achieved 45% reduction in page load times and 95+ Lighthouse performance and SEO scores",
         "Engineered distance-based spatial property queries with sub-second query latency",
       ],
+      caseStudy: {
+        problem:
+          "Local property seekers struggled with slow client-rendered listing pages and text-only search filters that made neighborhood-level discovery frustrating.",
+        audience: "Homebuyers, renters, and local property agents browsing active listings.",
+        ownership:
+          "Freelance Full-Stack Engineer—built the Next.js App Router storefront, SSR/ISR listing routes, geolocation boundary queries, Zustand filter state, and Next.js Image pipeline.",
+        engagementContext: "Live freelance production platform (shomes.in)",
+        tradeoffs: [
+          {
+            decision: "Next.js App Router SSR/ISR with on-demand revalidation over a client-only SPA",
+            rationale:
+              "Served pre-rendered listing pages directly from edge/server caches while keeping inventory fresh, boosting SEO crawlability and initial load times.",
+          },
+          {
+            decision: "Lightweight Zustand store synchronizing map bounds and filter drawers",
+            rationale:
+              "Avoided heavy boilerplate while ensuring boundary polygon searches and mobile filter drawers stayed reactive and consistent.",
+          },
+        ],
+        evidenceNote:
+          "Live production experience is verifiable at shomes.in alongside source code on GitHub; the 45% load-time reduction and 95+ Lighthouse scores were measured following the SSR/ISR and media optimization release.",
+      },
     },
     {
       slug: "oryn-ui",
@@ -474,6 +563,28 @@ const userData: UserData = {
         "Includes CLI tooling (init, add, list) that auto-resolves internal primitives and hooks",
         "Backed by strict layer conventions, contributing guidelines, and Vitest test coverage",
       ],
+      caseStudy: {
+        problem:
+          "React teams supporting both Tailwind CSS v3 and v4 often had to choose between opaque third-party runtime packages or copying unstyled primitives with inconsistent keyboard accessibility.",
+        audience: "React 19 and TypeScript engineers building custom product design systems.",
+        ownership:
+          "Sole library author—designed all 76 standalone components across 8 categories, built tree-shakeable ESM/CJS exports, dual palettes, and the CLI generator.",
+        engagementContext: "Open-source npm library & live docs site",
+        tradeoffs: [
+          {
+            decision: "Zero external UI runtime dependencies with 3 import tiers + CLI source copy",
+            rationale:
+              "Gave adopters a clean migration path—install subpath bundles via npm or own raw .tsx source directly via npx oryn-ui add without dependency lock-in.",
+          },
+          {
+            decision: "Dual Tailwind CSS v3 content-path and v4 @source token compatibility",
+            rationale:
+              "Supported legacy Tailwind v3 apps and greenfield v4 builds with consistent monochrome and normal themes.",
+          },
+        ],
+        evidenceNote:
+          "Publicly verifiable via the live documentation site (oryn-ui.vercel.app), npm package (oryn-ui), GitHub repository, and Vitest test suite.",
+      },
     },
     {
       slug: "foodshare-network",
