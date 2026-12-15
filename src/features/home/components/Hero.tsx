@@ -58,9 +58,9 @@ export function Hero() {
       outcome: "41-Module AI Workspace",
     },
     {
-      slug: "ai-learning-platform",
-      name: "AI Learning Platform",
-      outcome: "60% Faster Video Batches",
+      slug: "oryn-ui",
+      name: "Oryn UI",
+      outcome: "76-Component npm Library",
     },
     {
       slug: "shomes",
