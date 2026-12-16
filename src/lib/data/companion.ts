@@ -663,7 +663,7 @@ const PROJECT_QUIPS_BY_SLUG: Record<string, string> = {
   knowly: "Hybrid pgvector + ChromaDB RAG, FlashRank reranking & LangGraph deep research with verified citations.",
   "reviewsage-ai": "LangGraph multi-agent deep research with verified citations—zero phantom links!",
   "oryn-ui": "Published npm component kit with 75+ primitives and crispy zero-runtime motion.",
-  "ai-learning-platform": "Streaming AWS Bedrock tutoring & automated HeyGen/FFmpeg video pipelines.",
+  "ai-learning-platform": "37-module NestJS + Next.js AI curriculum engine, FFmpeg subtitles & WebRTC tutor.",
   shomes: "Sub-second spatial property search running live in production at 95+ Lighthouse.",
 };
 

@@ -13,8 +13,7 @@ export function getProjectBySlug(slug: string): ProjectData | undefined {
       // Backward-compatible slug aliases
       (normalized === "taskosaur-any" && p.slug === "orbito") ||
       (normalized === "mad-ui" && p.slug === "oryn-ui") ||
-      (normalized === "virtual-scholar-academy" && p.slug === "ai-learning-platform") ||
-      (normalized === "vsa" && p.slug === "ai-learning-platform") ||
+      (normalized === "attendance-platform" && p.slug === "attendance-app") ||
       (normalized === "biometric-attendance-suite" && p.slug === "attendance-app")
   );
 }

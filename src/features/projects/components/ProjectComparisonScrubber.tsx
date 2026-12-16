@@ -18,7 +18,7 @@ export function ProjectComparisonScrubber({ project }: ProjectComparisonScrubber
     return (
       <BeforeAfterScrubber
         beforeBadge="Before • Sequential FFmpeg & Manual Pipeline (45m)"
-        afterBadge="After • HeyGen + FFmpeg Queue (-60% Batch Time)"
+        afterBadge="After • Bedrock + FFmpeg Scene Queue (-60%)"
         initialPosition={48}
         beforeContent={
           <div className="w-full max-w-4xl pt-10 sm:pt-12 font-mono text-xs sm:text-sm text-zinc-300 leading-relaxed">
@@ -60,7 +60,7 @@ export function ProjectComparisonScrubber({ project }: ProjectComparisonScrubber
                     DISTRIBUTED QUEUE ARCHITECTURE
                   </span>
                   <span className="text-sm font-sans font-bold text-zinc-100">
-                    HeyGen API + FFmpeg Node Workers
+                    AWS Bedrock + FFmpeg Worker Nodes
                   </span>
                 </div>
                 <div className="text-right">

@@ -22,6 +22,7 @@ import {
 import { userData } from "@/lib/data";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
+import { NdaBlueprintCover } from "./NdaBlueprintCover";
 import { useCompanionReactionDispatch } from "@/features/companion/context/CompanionReactionContext";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
 import { SpecSheetFlipCard, HoverRollText } from "@/components/ui/motion";
@@ -306,13 +307,17 @@ export function WorkSection() {
                             </div>
 
                             <div className="col-span-6 w-full aspect-[16/10] rounded-xl bg-theme-base border border-theme-border/80 overflow-hidden relative group/img shadow-inner">
-                              <Image
-                                src={project.image}
-                                alt={project.project_name}
-                                fill
-                                sizes="(max-width: 1280px) 42vw, 420px"
-                                className="object-cover object-top group-hover/img:scale-[1.03] transition-transform duration-500 ease-out"
-                              />
+                              {project.image ? (
+                                <Image
+                                  src={project.image}
+                                  alt={project.project_name}
+                                  fill
+                                  sizes="(max-width: 1280px) 42vw, 420px"
+                                  className="object-cover object-top group-hover/img:scale-[1.03] transition-transform duration-500 ease-out"
+                                />
+                              ) : (
+                                <NdaBlueprintCover project={project} />
+                              )}
                             </div>
                           </div>
 

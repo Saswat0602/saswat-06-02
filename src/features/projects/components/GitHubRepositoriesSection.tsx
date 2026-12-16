@@ -51,10 +51,10 @@ const CURATED_REPOS: Array<{
     url: "https://github.com/Saswat0602/FoodShare-Network",
   },
   {
-    name: "attendance-app",
-    tagline: "Cross-platform mobile biometric attendance tracker built with React Native & Expo.",
+    name: "Knowly",
+    tagline: "Multi-tenant enterprise RAG & LangGraph deep research platform with FlashRank reranking & MCP.",
     defaultLang: "TypeScript",
-    url: "https://github.com/Saswat0602/attendance-app",
+    url: "https://github.com/Saswat0602/Knowly",
   },
 ];
 

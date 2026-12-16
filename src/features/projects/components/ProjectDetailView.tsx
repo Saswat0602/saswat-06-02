@@ -73,19 +73,19 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
           </p>
 
           {project.platforms && project.platforms.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-theme-secondary pt-0.5">
               {project.platforms.map((platform) => {
                 const isMobile = platform.toLowerCase().includes("mobile");
                 return (
                   <span
                     key={platform}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-mono ${
-                      isMobile
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium"
-                        : "border-theme-border bg-theme-surface text-theme-secondary"
-                    }`}
+                    className="inline-flex items-center gap-1.5"
                   >
-                    {isMobile ? <Smartphone size={11} /> : <Monitor size={11} className="text-theme-accent" />}
+                    {isMobile ? (
+                      <Smartphone size={12} className="text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Monitor size={12} className="text-theme-accent" />
+                    )}
                     <span>{platform}</span>
                   </span>
                 );
@@ -132,15 +132,26 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
 
             {!hasDistinctDemo && !project.code_link && !project.npm_link && (
               <div className="inline-flex items-center gap-2 text-xs font-mono text-theme-muted">
-                <span className="w-2 h-2 rounded-full bg-theme-accent/80" />
-                <span>{project.status || "Proprietary Production System"}</span>
+                {project.visibility === "nda" ? (
+                  <>
+                    <Lock size={13} className="flex-shrink-0 text-theme-muted" />
+                    <span>
+                      {project.status || "NDA Protected · Company-Built System"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-theme-accent/80" />
+                    <span>{project.status || "Proprietary Production System"}</span>
+                  </>
+                )}
               </div>
             )}
           </div>
         </header>
 
-        {/* Clean Visual Cover */}
-        {project.image && (
+        {/* Clean Visual Cover (omitted cleanly under NDA — straight to editorial overview) */}
+        {project.image ? (
           <figure className="mb-10 sm:mb-12">
             <div className="relative w-full h-[200px] xs:h-[240px] sm:h-[340px] md:h-[380px] rounded-2xl overflow-hidden border border-theme-border/70">
               <Image
@@ -159,6 +170,8 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
               </figcaption>
             )}
           </figure>
+        ) : (
+          <div className="mb-8 sm:mb-10 border-t border-theme-border/60" />
         )}
 
         {/* Editorial Content + Clean Metadata Sidebar */}
@@ -177,9 +190,9 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
 
             {/* Case Study Context: Problem, Audience & Ownership */}
             {project.caseStudy && (
-              <section className="pt-8 border-t border-theme-border/60 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="p-4 sm:p-5 rounded-2xl border border-theme-border/70 bg-theme-surface/60">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-2">
+              <section className="pt-8 border-t border-theme-border/60 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-2.5">
                     <Target size={13} />
                     <span>Problem &amp; Audience</span>
                   </div>
@@ -191,8 +204,8 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl border border-theme-border/70 bg-theme-surface/60">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-2">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-2.5">
                     <CheckCircle2 size={13} />
                     <span>Role &amp; Ownership</span>
                   </div>
@@ -215,13 +228,10 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
                   <Scale size={13} />
                   <span>Approach &amp; Tradeoffs</span>
                 </div>
-                <div className="flex flex-col gap-3.5">
+                <div className="divide-y divide-theme-border/50">
                   {project.caseStudy.tradeoffs.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-xl border border-theme-border/60 bg-theme-surface/40"
-                    >
-                      <h3 className="text-xs sm:text-sm font-semibold font-sans text-theme-primary mb-1">
+                    <div key={idx} className="py-4 first:pt-0 last:pb-0">
+                      <h3 className="text-xs sm:text-sm font-semibold font-sans text-theme-primary mb-1.5">
                         {item.decision}
                       </h3>
                       <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed">
@@ -298,12 +308,12 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
 
             {/* Verification Scope & Confidentiality */}
             {(project.caseStudy?.evidenceNote || project.caseStudy?.confidentialityNote) && (
-              <section className="pt-8 border-t border-theme-border/60 flex flex-col gap-3">
+              <section className="pt-8 border-t border-theme-border/60 flex flex-col gap-6">
                 {project.caseStudy.evidenceNote && (
-                  <div className="p-4 rounded-xl border border-theme-border/60 bg-theme-surface/50 flex items-start gap-3">
+                  <div className="flex items-start gap-3">
                     <FileCheck2 size={15} className="text-theme-accent mt-0.5 flex-shrink-0" />
                     <div>
-                      <h2 className="text-[11px] font-mono uppercase tracking-wider text-theme-accent font-semibold mb-1">
+                      <h2 className="text-xs font-mono uppercase tracking-widest text-theme-accent font-semibold mb-1.5">
                         Measurement &amp; Verification Scope
                       </h2>
                       <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed">
@@ -314,10 +324,10 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
                 )}
 
                 {project.caseStudy.confidentialityNote && (
-                  <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 flex items-start gap-3">
-                    <Lock size={15} className="text-amber-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex items-start gap-3 pt-6 border-t border-theme-border/50">
+                    <Lock size={15} className="text-theme-muted mt-0.5 flex-shrink-0" />
                     <div>
-                      <h2 className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-semibold mb-1">
+                      <h2 className="text-xs font-mono uppercase tracking-widest text-theme-muted font-semibold mb-1.5">
                         Confidentiality Scope
                       </h2>
                       <p className="text-xs sm:text-sm text-theme-secondary leading-relaxed">
@@ -357,16 +367,11 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
               </div>
 
               {project.platforms && project.platforms.length > 0 && (
-                <div className="flex flex-col gap-1.5 py-2.5 border-b border-theme-border/50">
-                  <span className="text-theme-muted">Platforms</span>
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="flex items-start justify-between gap-4 py-2.5 border-b border-theme-border/50">
+                  <span className="text-theme-muted shrink-0">Platforms</span>
+                  <div className="flex flex-col items-end gap-0.5 text-right text-[11px] text-theme-primary">
                     {project.platforms.map((platform) => (
-                      <span
-                        key={platform}
-                        className="px-2 py-0.5 rounded bg-theme-elevated border border-theme-border/70 text-[11px] text-theme-primary"
-                      >
-                        {platform}
-                      </span>
+                      <span key={platform}>{platform}</span>
                     ))}
                   </div>
                 </div>

@@ -145,7 +145,9 @@ export function TiltCardShowcase() {
   const [maxTilt, setMaxTilt] = useState<number>(14);
   const [glareEnabled, setGlareEnabled] = useState<boolean>(true);
 
-  const showcaseProjects = userData.Projects.slice(0, 3);
+  const showcaseProjects = userData.Projects.filter(
+    (project): project is typeof project & { image: string } => Boolean(project.image)
+  ).slice(0, 3);
 
   return (
     <div className="w-full flex flex-col gap-6">

@@ -4,11 +4,58 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { userData } from "@/lib/data";
-import { Search, ExternalLink, ArrowRight, Sparkles, Filter, Package, Smartphone } from "lucide-react";
+import { Search, ExternalLink, ArrowRight, Sparkles, Filter, Package, Smartphone, Lock } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { type ProjectData } from "../types";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
+import { NdaBlueprintCover } from "./NdaBlueprintCover";
 import { hasDistinctDemoLink } from "../utils";
+
+function ProjectCategoryBadges({
+  project,
+  surfaceOverlay = false,
+}: {
+  project: ProjectData;
+  surfaceOverlay?: boolean;
+}) {
+  const hasMobile = project.platforms?.some((p) => p.toLowerCase().includes("mobile"));
+  const isNda = project.visibility === "nda";
+
+  return (
+    <div className="flex items-center gap-1.5 flex-wrap">
+      <span
+        className={`px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border font-mono ${
+          surfaceOverlay
+            ? "bg-theme-surface/90 text-theme-accent"
+            : "bg-theme-accent-subtle text-theme-accent"
+        }`}
+      >
+        {project.category}
+      </span>
+      {hasMobile && (
+        <span
+          className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wider rounded-full border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-mono ${
+            surfaceOverlay ? "bg-emerald-500/15 backdrop-blur-xs" : "bg-emerald-500/10"
+          }`}
+        >
+          <Smartphone size={10} />
+          <span>+ Mobile App</span>
+        </span>
+      )}
+      {isNda && (
+        <span
+          className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border text-theme-secondary font-mono ${
+            surfaceOverlay ? "bg-theme-surface/90 backdrop-blur-xs" : "bg-theme-elevated"
+          }`}
+        >
+          <Lock size={10} className="text-theme-muted" />
+          <span>NDA</span>
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function ProjectsCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -131,30 +178,26 @@ export function ProjectsCatalog() {
                 className="group h-full flex flex-col justify-between rounded-2xl border border-theme-border bg-theme-surface/95 overflow-hidden hover:border-theme-accent transition-colors duration-300 shadow-md hover:shadow-lg"
               >
               <div>
-                {/* Image Cover — hidden on mobile for fast, image-free architectural index */}
-                <div className="hidden md:block relative w-full h-52 overflow-hidden bg-black/30">
-                  <Image
-                    src={project.image}
-                    alt={project.project_name}
-                    fill
-                    sizes="(max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-theme-surface via-theme-surface/40 to-transparent" />
+                {/* Image Cover or Sanitized NDA Blueprint — hidden on mobile for fast, image-free index */}
+                <div className="hidden md:block relative w-full h-52 overflow-hidden bg-theme-elevated">
+                  {project.image ? (
+                    <>
+                      <Image
+                        src={project.image}
+                        alt={project.project_name}
+                        fill
+                        sizes="(max-width: 1200px) 50vw, 33vw"
+                        className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-theme-surface via-theme-surface/40 to-transparent" />
+                    </>
+                  ) : (
+                    <NdaBlueprintCover project={project} />
+                  )}
 
                   {/* Top Badges */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border bg-theme-surface/90 text-theme-accent font-mono">
-                        {project.category}
-                      </span>
-                      {project.platforms?.some((p) => p.toLowerCase().includes("mobile")) && (
-                        <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wider rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono backdrop-blur-xs">
-                          <Smartphone size={10} />
-                          <span>+ Mobile App</span>
-                        </span>
-                      )}
-                    </div>
+                  <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                    <ProjectCategoryBadges project={project} surfaceOverlay />
                     <span className="text-xs text-theme-muted font-mono shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -163,17 +206,7 @@ export function ProjectsCatalog() {
 
                 {/* Mobile-only compact header badge row (image-free) */}
                 <div className="md:hidden px-4 pt-4 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border bg-theme-accent-subtle text-theme-accent font-mono">
-                      {project.category}
-                    </span>
-                    {project.platforms?.some((p) => p.toLowerCase().includes("mobile")) && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wider rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono">
-                        <Smartphone size={10} />
-                        <span>+ Mobile App</span>
-                      </span>
-                    )}
-                  </div>
+                  <ProjectCategoryBadges project={project} />
                   <span className="text-xs text-theme-muted font-mono shrink-0">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -257,8 +290,16 @@ export function ProjectsCatalog() {
                   )}
 
                   {!project.code_link && !hasDistinctDemoLink(project) && !project.npm_link && (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-theme-border bg-theme-elevated text-theme-muted text-[10px] font-mono">
-                      {project.status || "Architecture Case Study"}
+                    <span
+                      title={project.status}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-theme-muted max-w-[190px] truncate"
+                    >
+                      {project.visibility === "nda" && <Lock size={11} className="flex-shrink-0" />}
+                      <span className="truncate">
+                        {project.visibility === "nda"
+                          ? "Confidential Case Study"
+                          : project.status || "Case Study"}
+                      </span>
                     </span>
                   )}
                 </div>
