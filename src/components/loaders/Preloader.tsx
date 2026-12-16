@@ -19,15 +19,32 @@ export function Preloader({ children }: PreloaderProps) {
   const [selectedVariant] = useState<LoaderVariant>(siteConfig.defaultLoader);
   const [isLoading, setIsLoading] = useState(!hasRunLoaderOnce);
 
-  // Lock body scroll while loader is active to prevent scrolling hidden content
+  // Lock body scroll and mark sibling header/footer inert while loader overlay is active
   useEffect(() => {
+    const landmarkElements = Array.from(
+      document.querySelectorAll<HTMLElement>("body > header, body > footer")
+    );
+
     if (isLoading) {
       document.body.style.overflow = "hidden";
+      landmarkElements.forEach((el) => {
+        el.inert = true;
+        el.setAttribute("aria-hidden", "true");
+      });
     } else {
       document.body.style.overflow = "";
+      landmarkElements.forEach((el) => {
+        el.inert = false;
+        el.removeAttribute("aria-hidden");
+      });
     }
+
     return () => {
       document.body.style.overflow = "";
+      landmarkElements.forEach((el) => {
+        el.inert = false;
+        el.removeAttribute("aria-hidden");
+      });
     };
   }, [isLoading]);
 
@@ -76,8 +93,10 @@ export function Preloader({ children }: PreloaderProps) {
         </>
       )}
 
-      {/* Main App Content - immediately visible if loader already ran, hidden during loading with zero FOUC */}
+      {/* Main App Content - immediately visible if loader already ran, inert & hidden while loading */}
       <div
+        aria-hidden={isLoading}
+        inert={isLoading}
         className={`transition-opacity duration-300 ease-out ${
           isLoading ? "opacity-0 pointer-events-none select-none" : "opacity-100"
         }`}

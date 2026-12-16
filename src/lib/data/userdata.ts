@@ -3,6 +3,21 @@ export interface ProjectPipelineStep {
   detail: string;
 }
 
+export interface ProjectTradeoff {
+  decision: string;
+  rationale: string;
+}
+
+export interface ProjectCaseStudy {
+  problem: string;
+  audience: string;
+  ownership: string;
+  engagementContext?: string;
+  tradeoffs?: ProjectTradeoff[];
+  evidenceNote?: string;
+  confidentialityNote?: string;
+}
+
 export interface ProjectData {
   slug: string;
   project_name: string;
@@ -20,6 +35,7 @@ export interface ProjectData {
   pipeline?: ProjectPipelineStep[];
   architecture?: string[];
   highlights?: string[];
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface ExperienceData {
@@ -183,10 +199,10 @@ const userData: UserData = {
         title: "Full Stack & Web Engineering",
         subtitle: "Type-Safe Architecture, Server Components & Microservices",
         description:
-          "End-to-end full stack development crafting high-performance frontends with Next.js 15 and React 19 alongside resilient Node.js, Python FastAPI, and Express backend services.",
+          "End-to-end full stack development crafting high-performance frontends with Next.js 15/16 and React 19 alongside resilient Node.js, Python FastAPI, and Express backend services.",
         skills: [
-          { name: "Next.js 15 & React 19", highlight: "App Router, Server Actions & streaming SSR" },
-          { name: "TypeScript & JavaScript", highlight: "Strict type safety, ESNext patterns & zero runtime bugs" },
+          { name: "Next.js & React 19", highlight: "App Router, Server Actions & streaming SSR" },
+          { name: "TypeScript & JavaScript", highlight: "Strict type safety, discriminated unions & compile-time contract checks" },
           { name: "Python FastAPI", highlight: "High-throughput asynchronous AI & microservice endpoints" },
           { name: "Node.js & Express.js", highlight: "Event-driven architecture & resilient REST APIs" },
           { name: "Shadow DOM SDKs", highlight: "Zero-dependency client embeddable copilot widgets" },
@@ -235,11 +251,11 @@ const userData: UserData = {
       slug: "orbito",
       project_name: "Orbito — AI Project & Task Management Platform",
       code_link: "https://github.com/Saswat0602/Orbito",
-      demo_link: "https://github.com/Saswat0602/Orbito",
+      demo_link: "",
       role: "Platform Architect",
       status: "Turborepo Monorepo • NestJS + Next.js 16",
       description:
-        "Production-grade enterprise task and project management platform with conversational AI task execution, in-app DOM browser automation, sub-millisecond WebSocket event broadcasting, and multi-view project canvas.",
+        "Production-grade enterprise task and project management platform with conversational AI task execution, in-app DOM browser automation, real-time WebSocket event broadcasting, and multi-view project canvas.",
       long_description:
         "Engineered with Clean Architecture and Domain-Driven Design (DDD) across a Turborepo monorepo (@orbito/backend in NestJS with 41 domain modules and 38 Prisma models / 20 enums, plus @orbito/frontend in Next.js 16). Combines a Linear-style keyboard-first interface with real-time WebSocket rooms (/events), conversational AI command execution via in-app DOM browser automation (browser-agent.ts), LexoRank Kanban, Gantt timelines, and bidirectional Jira & IMAP email-to-task pipelines.",
       image: "/projects/orbito.webp",
@@ -257,7 +273,7 @@ const userData: UserData = {
         "Docker",
         "Tailwind CSS",
       ],
-      metrics: "41 Domain Modules • 38 Prisma Models • Sub-ms WebSockets",
+      metrics: "41 Domain Modules • 38 Prisma Models • Live WebSocket Rooms",
       pipeline: [
         {
           label: "@orbito/backend (NestJS)",
@@ -269,7 +285,7 @@ const userData: UserData = {
         },
         {
           label: "Real-Time & Queues",
-          detail: "Sub-ms WebSocket /events rooms paired with BullMQ background automations and in-memory fallback.",
+          detail: "Real-time WebSocket /events rooms paired with BullMQ background automations and in-memory fallback.",
         },
         {
           label: "Enterprise Sync & Security",
@@ -287,6 +303,33 @@ const userData: UserData = {
         "Implemented bidirectional Jira synchronization guarded by strict SSRF and DNS pinning protections",
         "Engineered trigger-action workflow automations with BullMQ + Redis 7 and Swagger API docs",
       ],
+      caseStudy: {
+        problem:
+          "Engineering and operations teams often split work across disconnected Kanban boards, timelines, Jira backlogs, and manual browser workflows—causing context switching and stale state.",
+        audience: "Product engineering teams, tech leads, and operations managers running multi-sprint projects.",
+        ownership:
+          "Sole platform architect across the Turborepo monorepo—designed the Clean Architecture domain core, 41 NestJS modules, Prisma schema, Next.js 16 frontend, BullMQ automations, and in-app DOM agent.",
+        engagementContext: "Open-source full-stack architecture (public GitHub repository)",
+        tradeoffs: [
+          {
+            decision: "Clean Architecture & DDD module boundaries over rapid CRUD controllers",
+            rationale:
+              "Separated domain entities, value objects, and repositories across 41 NestJS modules so Jira sync, IMAP task intake, and AI command execution share uniform RBAC and validation.",
+          },
+          {
+            decision: "BullMQ + Redis 7 queues paired with an in-memory fallback",
+            rationale:
+              "Delivered durable background automation retries in production setups while keeping local evaluation zero-config without external queue infrastructure.",
+          },
+          {
+            decision: "SSRF subnet filtering and DNS pinning on outbound Jira/webhook requests",
+            rationale:
+              "Blocked loopback, private RFC 1918, and cloud metadata endpoints at the HTTP adapter boundary before dispatching outbound sync calls.",
+          },
+        ],
+        evidenceNote:
+          "Source code, 38-model Prisma schema, Clean Architecture modules, and Swagger specifications are publicly inspectable in the Orbito GitHub repository; runtime latency depends on host topology.",
+      },
     },
     {
       slug: "ai-learning-platform",
@@ -329,14 +372,38 @@ const userData: UserData = {
         "Engineered real-time interactive learning rooms with low-latency WebRTC audio/video and synchronized transcripts",
         "Architected scalable microservices with Python FastAPI, Next.js 15, PostgreSQL, and Redis caching",
       ],
+      caseStudy: {
+        problem:
+          "Manual curriculum scripting, multi-chapter lecture video rendering, and separate quiz authoring created multi-day bottlenecks for institutional educators.",
+        audience: "Institutional instructors, curriculum production teams, and enrolled learners.",
+        ownership:
+          "Lead Full-Stack & AI Engineer at NetTantra Technologies—architected the AWS Bedrock curriculum pipeline, HeyGen + FFmpeg distributed media workers, pgvector semantic index, and WebRTC interactive rooms.",
+        engagementContext: "Proprietary institutional platform (NetTantra Technologies)",
+        tradeoffs: [
+          {
+            decision: "Queue-driven chunked FFmpeg + HeyGen rendering instead of synchronous single-pass synthesis",
+            rationale:
+              "Prevented request timeouts on long lectures, isolated chapter failures for retries, and enabled parallel rendering across production batches.",
+          },
+          {
+            decision: "PostgreSQL + pgvector hybrid index over a standalone vector database",
+            rationale:
+              "Kept relational course permissions, chapter metadata, and vector embeddings in one transactional store without syncing two databases.",
+          },
+        ],
+        evidenceNote:
+          "Reported 60% batch turnaround cut across 100+ production batches reflects internal NetTantra delivery comparisons against the earlier manual video production workflow.",
+        confidentialityNote:
+          "Confidential client/institutional build: source repositories, live URLs, and proprietary media datasets cannot be shared publicly under NDA; architectural diagrams and screenshots are sanitized.",
+      },
     },
     {
       slug: "reviewsage-ai",
       project_name: "ReviewSage AI — Autonomous Deep Research Agent",
-      code_link: "https://github.com/Saswat0602/research-agent",
-      demo_link: "https://github.com/Saswat0602/research-agent",
+      code_link: "",
+      demo_link: "",
       role: "AI Systems Architect",
-      status: "Open Source • API (:3001) + Next.js (:3002)",
+      status: "Multi-Agent System • Private Repository",
       description:
         "State-driven multi-agent research platform built on LangGraph.js, Google Gemini, and local Ollama. Features autonomous search planning, SSRF-safe hybrid web/RAG retrieval, deterministic citation verification, and durable PostgreSQL checkpoints.",
       long_description:
@@ -425,6 +492,28 @@ const userData: UserData = {
         "Achieved 45% reduction in page load times and 95+ Lighthouse performance and SEO scores",
         "Engineered distance-based spatial property queries with sub-second query latency",
       ],
+      caseStudy: {
+        problem:
+          "Local property seekers struggled with slow client-rendered listing pages and text-only search filters that made neighborhood-level discovery frustrating.",
+        audience: "Homebuyers, renters, and local property agents browsing active listings.",
+        ownership:
+          "Freelance Full-Stack Engineer—built the Next.js App Router storefront, SSR/ISR listing routes, geolocation boundary queries, Zustand filter state, and Next.js Image pipeline.",
+        engagementContext: "Live freelance production platform (shomes.in)",
+        tradeoffs: [
+          {
+            decision: "Next.js App Router SSR/ISR with on-demand revalidation over a client-only SPA",
+            rationale:
+              "Served pre-rendered listing pages directly from edge/server caches while keeping inventory fresh, boosting SEO crawlability and initial load times.",
+          },
+          {
+            decision: "Lightweight Zustand store synchronizing map bounds and filter drawers",
+            rationale:
+              "Avoided heavy boilerplate while ensuring boundary polygon searches and mobile filter drawers stayed reactive and consistent.",
+          },
+        ],
+        evidenceNote:
+          "Live production experience is verifiable at shomes.in alongside source code on GitHub; the 45% load-time reduction and 95+ Lighthouse scores were measured following the SSR/ISR and media optimization release.",
+      },
     },
     {
       slug: "oryn-ui",
@@ -474,14 +563,36 @@ const userData: UserData = {
         "Includes CLI tooling (init, add, list) that auto-resolves internal primitives and hooks",
         "Backed by strict layer conventions, contributing guidelines, and Vitest test coverage",
       ],
+      caseStudy: {
+        problem:
+          "React teams supporting both Tailwind CSS v3 and v4 often had to choose between opaque third-party runtime packages or copying unstyled primitives with inconsistent keyboard accessibility.",
+        audience: "React 19 and TypeScript engineers building custom product design systems.",
+        ownership:
+          "Sole library author—designed all 76 standalone components across 8 categories, built tree-shakeable ESM/CJS exports, dual palettes, and the CLI generator.",
+        engagementContext: "Open-source npm library & live docs site",
+        tradeoffs: [
+          {
+            decision: "Zero external UI runtime dependencies with 3 import tiers + CLI source copy",
+            rationale:
+              "Gave adopters a clean migration path—install subpath bundles via npm or own raw .tsx source directly via npx oryn-ui add without dependency lock-in.",
+          },
+          {
+            decision: "Dual Tailwind CSS v3 content-path and v4 @source token compatibility",
+            rationale:
+              "Supported legacy Tailwind v3 apps and greenfield v4 builds with consistent monochrome and normal themes.",
+          },
+        ],
+        evidenceNote:
+          "Publicly verifiable via the live documentation site (oryn-ui.vercel.app), npm package (oryn-ui), GitHub repository, and Vitest test suite.",
+      },
     },
     {
       slug: "foodshare-network",
       project_name: "FoodShare Network",
-      code_link: "https://github.com/Saswat0602/FoodShare-Network",
-      demo_link: "https://github.com/Saswat0602/FoodShare-Network",
+      code_link: "",
+      demo_link: "",
       role: "Mobile & Fullstack Developer",
-      status: "Open Source • GitHub",
+      status: "Full-Stack Web & Mobile",
       description:
         "A comprehensive food sharing and redistribution platform connecting donors, recipients, and volunteers with smart scheduling, impact analytics, real-time tracking, and role-based route security.",
       long_description:
@@ -514,7 +625,7 @@ const userData: UserData = {
       slug: "attendance-app",
       project_name: "Attendance Management App",
       code_link: "https://github.com/Saswat0602/attendance-app",
-      demo_link: "https://github.com/Saswat0602/attendance-app",
+      demo_link: "",
       role: "Fullstack Developer",
       status: "Open Source • Next.js App",
       description:
@@ -547,9 +658,9 @@ const userData: UserData = {
       slug: "spotify-music-app",
       project_name: "Spotify-Music-App",
       code_link: "https://github.com/Saswat0602/spotify-clone",
-      demo_link: "https://spotify-clone-ek3u.vercel.app/",
+      demo_link: "",
       role: "Fullstack Developer",
-      status: "Live on Vercel",
+      status: "Open Source • GitHub",
       description:
         "High-fidelity music streaming application with responsive dark UI, dynamic queue management, and Supabase integration.",
       long_description:
@@ -563,14 +674,14 @@ const userData: UserData = {
         "Supabase",
         "TypeScript",
       ],
-      metrics: "Live Production Demo • Supabase Authentication • Responsive UI",
+      metrics: "Open Source • Supabase Authentication • Responsive UI",
       architecture: [
         "Audio Playback Engine: Seamless track transitions and volume management",
         "Progressive Media Streaming: Progressive chunk buffering for instant track start",
         "Centralized Redux Store: Deterministic playback queue and state synchronization",
       ],
       highlights: [
-        "Deployed live on Vercel with responsive mobile and desktop layouts",
+        "Responsive mobile and desktop layouts engineered with Tailwind CSS",
         "Implemented user authentication and liked songs persistence in Supabase",
         "Smooth interactive playback bar with live progress seeking",
       ],
@@ -579,9 +690,9 @@ const userData: UserData = {
       slug: "zoom-clone-app",
       project_name: "Zoom-Clone-App",
       code_link: "https://github.com/Saswat0602/zoom-clone",
-      demo_link: "https://zoom-clone-next-ten.vercel.app/",
+      demo_link: "",
       role: "Fullstack & WebRTC Developer",
-      status: "Live on Vercel",
+      status: "Open Source • GitHub",
       description:
         "Real-time video conferencing platform with WebRTC peer-to-peer audio/video mesh, Socket.io signaling, instant in-meeting messaging, and screen sharing.",
       long_description:
@@ -596,14 +707,14 @@ const userData: UserData = {
         "Express.js",
         "Tailwind CSS",
       ],
-      metrics: "Live Production Demo • WebRTC Audio & Video • Socket.io",
+      metrics: "Open Source • WebRTC Audio & Video • Socket.io",
       architecture: [
         "WebRTC PeerConnection: Direct audio/video tracks between meeting peers",
         "Socket.io Signaling: Low-latency exchange of SDP offers, answers, and ICE candidates",
         "Screen Sharing Stream: Dynamic display media capture and track replacement",
       ],
       highlights: [
-        "Deployed live on Vercel with real-time multi-peer video rooms",
+        "Real-time multi-peer WebRTC video rooms with Socket.io signaling",
         "Built-in chat sidebar with live broadcast messaging across participants",
         "Responsive grid layout dynamically resizing based on participant count",
       ],
@@ -638,7 +749,6 @@ const userData: UserData = {
         "FFmpeg",
         "Docker",
       ],
-      logo: "/path_to_logo_image",
     },
     {
       title: "Junior Software Developer",
@@ -665,12 +775,12 @@ const userData: UserData = {
         "Socket.io",
         "Tailwind CSS",
       ],
-      logo: "/path_to_logo_image",
     },
   ],
   contact: {
     availability: "Available for Full-Time Roles & Freelance / Contract Projects (Worldwide Remote).",
-    message: ""
+    message:
+      "Available for full-time engineering roles and select freelance or contract builds. Reach out via email or WhatsApp—I typically reply within 24 hours.",
   },
   footer: {
     title: "Saswat Ranjan Mohanty",
@@ -694,7 +804,7 @@ const userData: UserData = {
       phone: "+91 91788 42947",
       availability: "Available for Full-Time & Freelance Projects",
     },
-    copyright: "© 2025 Saswat Ranjan Mohanty. All rights reserved.",
+    copyright: "© 2026 Saswat Ranjan Mohanty. All rights reserved.",
   },
 };
 

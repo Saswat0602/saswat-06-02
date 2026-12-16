@@ -18,7 +18,7 @@ export const siteConfig: SiteConfig = {
   role: "Software Engineer • Full-Stack & Applied AI",
   description:
     "Software Engineer with 3+ years of experience specializing in Full-Stack Web, Cross-Platform Mobile, and Applied AI Engineering (AWS Bedrock, pgvector RAG, & Agentic Copilots).",
-  url: "https://saswat.dev",
+  url: "https://www.saswatranjan.space",
   defaultLoader: "spotlight",
   enableLoaderPreviewSwitcher: false,
   navLinks: [

@@ -8,6 +8,7 @@ import { Search, ExternalLink, ArrowRight, Sparkles, Filter, Package } from "luc
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
+import { hasDistinctDemoLink } from "../utils";
 
 export function ProjectsCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -54,7 +55,7 @@ export function ProjectsCatalog() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by keyword, technology, or domain..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-theme-border bg-theme-surface-elevated text-xs font-mono text-theme-primary placeholder:text-theme-muted focus:outline-none focus:border-theme-accent transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-theme-border bg-theme-elevated text-xs font-mono text-theme-primary placeholder:text-theme-muted focus:outline-none focus:border-theme-accent transition-colors"
           />
           {searchQuery && (
             <button
@@ -113,7 +114,7 @@ export function ProjectsCatalog() {
               setSelectedCategory("all");
               setSearchQuery("");
             }}
-            className="px-4 py-2 rounded-lg bg-theme-surface-elevated hover:bg-theme-hover text-xs font-mono text-theme-primary transition-colors cursor-pointer border border-theme-border"
+            className="px-4 py-2 rounded-lg bg-theme-elevated hover:bg-theme-hover text-xs font-mono text-theme-primary transition-colors cursor-pointer border border-theme-border"
           >
             Reset Filters
           </button>
@@ -186,7 +187,7 @@ export function ProjectsCatalog() {
                     {project.technologies.slice(0, 4).map((tech, tIdx) => (
                       <span
                         key={tech}
-                        className={`px-2 py-0.5 text-[10px] font-mono rounded bg-theme-surface-elevated border border-theme-border text-theme-secondary ${
+                        className={`px-2 py-0.5 text-[10px] font-mono rounded bg-theme-elevated border border-theme-border text-theme-secondary ${
                           tIdx >= 3 ? "hidden sm:inline-block" : ""
                         }`}
                       >
@@ -194,12 +195,12 @@ export function ProjectsCatalog() {
                       </span>
                     ))}
                     {project.technologies.length > 3 && (
-                      <span className="sm:hidden px-1.5 py-0.5 text-[10px] font-mono rounded bg-theme-surface-elevated text-theme-muted">
+                      <span className="sm:hidden px-1.5 py-0.5 text-[10px] font-mono rounded bg-theme-elevated text-theme-muted">
                         +{project.technologies.length - 3}
                       </span>
                     )}
                     {project.technologies.length > 4 && (
-                      <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-theme-surface-elevated text-theme-muted">
+                      <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-theme-elevated text-theme-muted">
                         +{project.technologies.length - 4}
                       </span>
                     )}
@@ -214,7 +215,7 @@ export function ProjectsCatalog() {
                     <GitHubRepoBadge repoUrl={project.code_link} />
                   )}
 
-                  {project.demo_link && (
+                  {hasDistinctDemoLink(project) && project.demo_link && (
                     <a
                       href={project.demo_link}
                       target="_blank"
@@ -231,7 +232,7 @@ export function ProjectsCatalog() {
                       href={project.npm_link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-red-400 hover:brightness-125 transition-colors"
+                      className="flex items-center gap-1 text-red-700 dark:text-red-400 hover:brightness-125 transition-colors"
                       title="View on npm"
                     >
                       <Package size={13} />
@@ -239,9 +240,9 @@ export function ProjectsCatalog() {
                     </a>
                   )}
 
-                  {!project.code_link && !project.demo_link && !project.npm_link && (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-theme-border bg-theme-surface-elevated text-theme-muted text-[10px] font-mono">
-                      Enterprise Architecture
+                  {!project.code_link && !hasDistinctDemoLink(project) && !project.npm_link && (
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-theme-border bg-theme-elevated text-theme-muted text-[10px] font-mono">
+                      {project.status || "Architecture Case Study"}
                     </span>
                   )}
                 </div>

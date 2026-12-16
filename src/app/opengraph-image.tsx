@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>SDE 1 · Full-Stack &amp; Applied AI</span>
-          <span style={{ color: "#94a3b8" }}>saswat.dev</span>
+          <span style={{ color: "#94a3b8" }}>saswatranjan.space</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>

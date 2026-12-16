@@ -156,15 +156,20 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
             </h2>
           )}
 
-          <p className="hidden sm:block text-sm md:text-base text-theme-secondary font-light leading-relaxed mb-7 max-w-lg">
+          <p className="text-xs sm:text-sm md:text-base text-theme-secondary font-light leading-relaxed mb-6 sm:mb-7 max-w-lg">
             {userData.contact.message}
           </p>
 
           {/* Primary Email CTA */}
-          <div className="mt-2 mb-5">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-theme-muted block mb-1.5">
-              Direct Email
-            </span>
+          <div className="mt-1 mb-5">
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-theme-muted">
+                Preferred Channel · Email
+              </span>
+              <span className="text-[10px] font-mono text-theme-accent">
+                · Typically replies within 24h
+              </span>
+            </div>
             <a
               href={mailtoUrl}
               className="inline-flex items-center gap-2 text-[clamp(1rem,4.6vw,1.35rem)] sm:text-2xl md:text-[26px] font-mono font-bold text-theme-primary hover:text-theme-accent transition-colors tracking-tight group whitespace-nowrap"
@@ -183,6 +188,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
+              aria-live="polite"
               className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full border border-theme-border bg-theme-surface/60 hover:border-theme-accent text-xs font-mono text-theme-secondary hover:text-theme-primary transition-colors cursor-pointer min-h-[36px]"
             >
               {copiedEmail ? (
@@ -203,7 +209,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors py-1.5 min-h-[36px] whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-mono text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors py-1.5 min-h-[36px] whitespace-nowrap"
             >
               <MessageCircle size={13} className="flex-shrink-0" />
               <span>WhatsApp</span>
@@ -291,7 +297,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
                     className={`whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-theme-accent text-white dark:text-zinc-950 font-semibold"
-                        : "text-theme-secondary hover:text-theme-primary hover:bg-theme-surface-elevated"
+                        : "text-theme-secondary hover:text-theme-primary hover:bg-theme-elevated"
                     }`}
                   >
                     {topic.label}
@@ -338,6 +344,7 @@ export function ContactSection({ isStandalone = false }: ContactSectionProps) {
               <button
                 type="button"
                 onClick={handleCopyDraft}
+                aria-live="polite"
                 className="inline-flex items-center gap-1.5 text-xs font-mono text-theme-muted hover:text-theme-primary transition-colors cursor-pointer py-2"
               >
                 {copiedDraft ? (

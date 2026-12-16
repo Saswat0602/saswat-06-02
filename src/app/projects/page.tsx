@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { ProjectsCatalog } from "@/features/projects/components/ProjectsCatalog";
 import { ServerGitHubContributionGraph } from "@/features/projects/components/GitHubTelemetryServer";
 import { Cpu } from "lucide-react";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Production Projects & AI Systems | Saswat Ranjan Mohanty",
   description:
-    "Production engineering systems by Saswat Ranjan Mohanty: Orbito enterprise AI platform, AI Learning Platform, ReviewSage autonomous research agent, Oryn UI component library, and Shomes geospatial marketplace.",
-};
+    "Case studies and production systems by Saswat Ranjan Mohanty: Orbito workspace platform, AI Learning Platform, Oryn UI component library, and Shomes spatial real estate marketplace.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

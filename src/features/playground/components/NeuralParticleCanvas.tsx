@@ -274,7 +274,7 @@ export function NeuralParticleCanvas() {
               className={`px-2.5 py-1 rounded-md text-[11px] font-mono capitalize transition-all cursor-pointer ${
                 mouseMode === mode
                   ? "bg-theme-accent text-white dark:text-zinc-950 font-bold"
-                  : "bg-theme-surface-elevated border border-theme-border text-theme-secondary hover:text-theme-primary"
+                  : "bg-theme-elevated border border-theme-border text-theme-secondary hover:text-theme-primary"
               }`}
             >
               {mode}

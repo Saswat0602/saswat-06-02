@@ -151,14 +151,14 @@ export function useCompanionLoop({
           sim.homeY = Math.max(160, r.height - 48);
         } else if (tucked) {
           sim.homeX = Math.max(120, r.width - 76);
-          sim.homeY = 122;
+          sim.homeY = Math.max(160, sim.floorY);
         } else {
-          sim.homeX = isDesktop
+          sim.homeX = r.width >= 1024
             ? clamp(r.width * 0.88, r.width * 0.78, r.width - 108)
-            : Math.max(82, r.width - 78);
-          sim.homeY = isDesktop
+            : Math.max(82, r.width - 74);
+          sim.homeY = r.width >= 1024
             ? clamp(r.height * 0.44, 130, r.height - 235)
-            : clamp(r.height * 0.36, 125, r.height - 210);
+            : Math.max(160, r.height - 190);
         }
         sim.tramp.x = isDesktop ? Math.min(r.width - 140, r.width * 0.78) : r.width * 0.5;
       } else {
@@ -207,14 +207,14 @@ export function useCompanionLoop({
           } else {
             simRef.current.homeX = tucked
               ? Math.max(120, width - 76)
-              : width >= 768
+              : width >= 1024
                 ? clamp(width * 0.88, width * 0.78, width - 108)
-                : Math.max(82, width - 78);
+                : Math.max(82, width - 74);
             simRef.current.homeY = tucked
-              ? 122
-              : width >= 768
+              ? Math.max(160, simRef.current.floorY)
+              : width >= 1024
                 ? clamp(height * 0.44, 130, height - 235)
-                : clamp(height * 0.36, 125, height - 210);
+                : Math.max(160, height - 190);
           }
           simRef.current.lastInteractionAt = performance.now();
           wakeRef.current?.();

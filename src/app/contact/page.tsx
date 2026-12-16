@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { ContactView } from "@/features/contact/components/ContactView";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact | Saswat Ranjan Mohanty",
   description:
     "Connect with Saswat Ranjan Mohanty regarding Full-Stack & Applied AI engineering roles, automated video pipelines, or mobile app development.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

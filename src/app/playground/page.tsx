@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PlaygroundHub } from "@/features/playground/components/PlaygroundHub";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Engineering Playground | Saswat Ranjan Mohanty",
   description:
     "Interactive engineering laboratory showcasing real-time AI system flows, 60fps neural particle canvas, developer CLI terminal runners, and 3D spring-physics interactions.",
-};
+  path: "/playground",
+});
 
 export default function PlaygroundPage() {
   return (

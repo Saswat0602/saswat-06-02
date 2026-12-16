@@ -2,6 +2,7 @@
 
 import "./SpotlightLoader.css";
 import { useEffect, useState, useCallback, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import type { LoaderProps } from "./types";
 
 export function SpotlightLoader({
@@ -12,23 +13,37 @@ export function SpotlightLoader({
   const [percent, setPercent] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+  const wrapRef = useRef<HTMLButtonElement>(null);
 
   const triggerExit = useCallback(() => {
     setClicked((prev) => {
       if (prev) return prev;
       setTimeout(() => {
         onComplete();
-      }, 900);
+      }, reducedMotion ? 220 : 900);
       return true;
     });
-  }, [onComplete]);
+  }, [onComplete, reducedMotion]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        triggerExit();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [triggerExit]);
 
   // Smooth realistic incrementation matching original portfolio
   useEffect(() => {
     let p = 0;
     const interval = setInterval(() => {
-      if (p <= 55) {
+      if (reducedMotion) {
+        p = Math.min(p + 18, 100);
+        setPercent(p);
+      } else if (p <= 55) {
         const rand = Math.round(Math.random() * 6) + 2;
         p = Math.min(p + rand, 100);
         setPercent(p);
@@ -36,30 +51,34 @@ export function SpotlightLoader({
         const rand = Math.round(Math.random() * 4) + 1;
         p = Math.min(p + rand, 100);
         setPercent(p);
-      } else {
+      }
+      if (p >= 100) {
         clearInterval(interval);
       }
-    }, 45);
+    }, reducedMotion ? 25 : 45);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [reducedMotion]);
 
   // Sequence completion: 100% -> reveal welcome -> expand portal -> onComplete
   useEffect(() => {
     if (percent >= 100) {
+      let t2: ReturnType<typeof setTimeout> | undefined;
       const t1 = setTimeout(() => {
         setLoaded(true);
-        const t2 = setTimeout(() => {
+        t2 = setTimeout(() => {
           triggerExit();
-        }, 900);
-        return () => clearTimeout(t2);
-      }, 400);
-      return () => clearTimeout(t1);
+        }, reducedMotion ? 200 : 900);
+      }, reducedMotion ? 120 : 400);
+      return () => {
+        clearTimeout(t1);
+        if (t2) clearTimeout(t2);
+      };
     }
-  }, [percent, triggerExit]);
+  }, [percent, reducedMotion, triggerExit]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!wrapRef.current) return;
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (reducedMotion || !wrapRef.current) return;
     const rect = wrapRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -84,7 +103,7 @@ export function SpotlightLoader({
         </span>
 
         {/* Obstacle jumping game from reference */}
-        <div className={`loaderGame ${clicked ? "loader-out" : ""}`}>
+        <div aria-hidden="true" className={`loaderGame ${clicked ? "loader-out" : ""}`}>
           <div className="loaderGame-container">
             <div className="loaderGame-in">
               {[...Array(27)].map((_, index) => (
@@ -97,8 +116,12 @@ export function SpotlightLoader({
       </div>
 
       <div className="loading-screen">
+        <span className="sr-only" role="status" aria-live="polite">
+          {loaded ? "Portfolio ready. Entering site." : "Loading portfolio."}
+        </span>
+
         {/* Background Scrolling Marquee */}
-        <div className="loading-marquee">
+        <div aria-hidden="true" className="loading-marquee">
           <div className="loading-marquee-inner">
             {[...marqueeItems, ...marqueeItems].map((item, idx) => (
               <span key={idx}>&nbsp; {item} &nbsp;</span>
@@ -107,11 +130,13 @@ export function SpotlightLoader({
         </div>
 
         {/* Center Interactive Expanding Capsule */}
-        <div
+        <button
+          type="button"
           ref={wrapRef}
           className={`loading-wrap ${clicked ? "loading-clicked" : ""}`}
           onMouseMove={handleMouseMove}
           onClick={triggerExit}
+          aria-label="Enter portfolio (press Escape or click to continue)"
         >
           <div className="loading-hover" />
           <div className={`loading-button ${loaded ? "loading-complete" : ""}`}>
@@ -128,7 +153,13 @@ export function SpotlightLoader({
               <span>Welcome</span>
             </div>
           </div>
-        </div>
+        </button>
+
+        {/* GPU-composited portal expansion (zero layout shift on exit) */}
+        <div
+          aria-hidden="true"
+          className={`loading-portal ${clicked ? "loading-portal-open" : ""}`}
+        />
       </div>
     </>
   );

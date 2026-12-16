@@ -133,7 +133,7 @@ export function BeforeAfterScrubber({
 
           <div className="flex items-center gap-2 text-[11px] text-theme-muted font-mono">
             <span className="hidden sm:inline">Drag slider to scrub</span>
-            <span className="px-1.5 py-0.5 rounded border border-theme-border bg-theme-surface-elevated font-semibold text-theme-primary tabular-nums">
+            <span className="px-1.5 py-0.5 rounded border border-theme-border bg-theme-elevated font-semibold text-theme-primary tabular-nums">
               {Math.round(sliderPosition)}%
             </span>
           </div>
@@ -175,7 +175,7 @@ export function BeforeAfterScrubber({
         >
           {/* Before Badge (Top Left) */}
           <div className="absolute top-3 sm:top-5 left-3 sm:left-5 z-10 pointer-events-none">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-theme-border bg-theme-surface-elevated/90 text-theme-secondary font-mono text-[10px] sm:text-xs font-medium backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-theme-border bg-theme-elevated/90 text-theme-secondary font-mono text-[10px] sm:text-xs font-medium backdrop-blur-md">
               <span>{beforeBadge}</span>
             </span>
           </div>

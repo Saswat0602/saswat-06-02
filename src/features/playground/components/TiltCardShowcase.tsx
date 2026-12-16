@@ -124,7 +124,7 @@ function InteractiveTiltCard({
             {technologies.slice(0, 4).map((tech) => (
               <span
                 key={tech}
-                className="px-2 py-0.5 rounded text-[10px] font-mono bg-theme-surface-elevated text-theme-secondary border border-theme-border/60"
+                className="px-2 py-0.5 rounded text-[10px] font-mono bg-theme-elevated text-theme-secondary border border-theme-border/60"
               >
                 {tech}
               </span>
@@ -178,7 +178,7 @@ export function TiltCardShowcase() {
               className={`px-3 py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer ${
                 glareEnabled
                   ? "bg-theme-accent text-white dark:text-zinc-950 font-bold"
-                  : "bg-theme-surface-elevated border border-theme-border text-theme-muted"
+                  : "bg-theme-elevated border border-theme-border text-theme-muted"
               }`}
             >
               {glareEnabled ? "Enabled" : "Disabled"}

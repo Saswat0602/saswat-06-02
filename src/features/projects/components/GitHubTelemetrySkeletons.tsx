@@ -5,12 +5,12 @@
 export function CodebaseLanguageStripSkeleton() {
   return (
     <div className="w-full py-4 border-t border-theme-border/60 animate-pulse">
-      <div className="h-3 w-48 rounded bg-theme-surface-elevated mb-3" />
-      <div className="h-2.5 w-full rounded-full bg-theme-surface-elevated mb-3" />
+      <div className="h-3 w-48 rounded bg-theme-elevated mb-3" />
+      <div className="h-2.5 w-full rounded-full bg-theme-elevated mb-3" />
       <div className="flex gap-3">
-        <div className="h-2.5 w-16 rounded bg-theme-surface-elevated" />
-        <div className="h-2.5 w-16 rounded bg-theme-surface-elevated" />
-        <div className="h-2.5 w-16 rounded bg-theme-surface-elevated" />
+        <div className="h-2.5 w-16 rounded bg-theme-elevated" />
+        <div className="h-2.5 w-16 rounded bg-theme-elevated" />
+        <div className="h-2.5 w-16 rounded bg-theme-elevated" />
       </div>
     </div>
   );

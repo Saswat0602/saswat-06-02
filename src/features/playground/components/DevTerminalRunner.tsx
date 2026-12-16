@@ -305,7 +305,7 @@ export function DevTerminalRunner({ onClose }: DevTerminalRunnerProps = {}) {
           {history.map((item) => (
             <div key={item.id} className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2 text-zinc-400">
-                <span className="text-emerald-400 font-bold">saswat.dev</span>
+                <span className="text-emerald-400 font-bold">saswatranjan.space</span>
                 <span className="text-zinc-600">❯</span>
                 <span className="text-zinc-100 font-semibold">{item.command}</span>
                 <span className="text-zinc-600 text-[10px] ml-auto">{item.timestamp}</span>
@@ -316,7 +316,7 @@ export function DevTerminalRunner({ onClose }: DevTerminalRunnerProps = {}) {
 
           {/* Active Input Line */}
           <div className="flex items-center gap-2 text-zinc-100 pt-1">
-            <span className="text-emerald-400 font-bold flex-shrink-0">saswat.dev</span>
+            <span className="text-emerald-400 font-bold flex-shrink-0">saswatranjan.space</span>
             <span className="text-zinc-600 flex-shrink-0">❯</span>
             <input
               ref={inputRef}

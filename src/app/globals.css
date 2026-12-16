@@ -72,22 +72,22 @@ html[data-theme="light"] {
   /* Deep Technical Ink */
   --color-text-primary: #0b1727;
   --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
+  --color-text-muted: #475569;
   --color-text-disabled: #94a3b8;
   --color-text-inverse: #ffffff;
 
-  /* Deep Blueprint Cyan */
-  --color-accent: #0284c7;
-  --color-accent-hover: #0369a1;
-  --color-accent-active: #075985;
-  --color-accent-subtle: rgba(2, 132, 199, 0.12);
-  --color-accent-subtler: rgba(2, 132, 199, 0.05);
-  --color-accent-glow: rgba(2, 132, 199, 0.08);
+  /* Deep Blueprint Cyan (WCAG AA >= 4.5:1 against #f0f5fa and white button labels) */
+  --color-accent: #0369a1;
+  --color-accent-hover: #075985;
+  --color-accent-active: #0c4a6e;
+  --color-accent-subtle: rgba(3, 105, 161, 0.11);
+  --color-accent-subtler: rgba(3, 105, 161, 0.05);
+  --color-accent-glow: rgba(3, 105, 161, 0.08);
 
   /* Cyan Hairlines */
-  --color-border: rgba(2, 132, 199, 0.20);
-  --color-border-strong: rgba(2, 132, 199, 0.42);
-  --color-border-focus: #0284c7;
+  --color-border: rgba(3, 105, 161, 0.22);
+  --color-border-strong: rgba(3, 105, 161, 0.44);
+  --color-border-focus: #0369a1;
 
   /* 24px Structural Hairlines */
   --hairline-grid-color: rgba(2, 132, 199, 0.08);

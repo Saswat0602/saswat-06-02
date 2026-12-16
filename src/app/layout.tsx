@@ -49,7 +49,10 @@ export const metadata: Metadata = {
     "WebRTC",
     "FFmpeg",
   ],
-  authors: [{ name: "Saswat Ranjan Mohanty" }],
+  authors: [{ name: "Saswat Ranjan Mohanty", url: siteConfig.url }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
@@ -57,6 +60,11 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   icons: {
     icon: [

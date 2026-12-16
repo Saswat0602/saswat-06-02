@@ -83,7 +83,7 @@ export function EngineeringComparisonSandbox() {
         </div>
 
         {/* Scenario Switcher Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl border border-theme-border bg-theme-surface-elevated text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl border border-theme-border bg-theme-elevated text-xs font-mono">
           <button
             type="button"
             onClick={() => setActiveScenario("ai-genui")}

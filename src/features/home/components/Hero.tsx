@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, MapPin, Layers, Cpu, Mail, Compass, Workflow, Smartphone, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Mail, Compass, FileText } from "lucide-react";
 import Link from "next/link";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { userData } from "@/lib/data";
@@ -51,12 +51,23 @@ export function Hero() {
     });
   }, []);
 
-  const coreCompetencies = [
-    { label: "Full Stack (Next.js 15 / React 19 / Node)", icon: Layers },
-    { label: "Mobile Applications (React Native)", icon: Smartphone },
-    { label: "Agent & AI Integration (GenAI)", icon: Workflow },
-    { label: "AWS Bedrock & Enterprise RAG", icon: Cpu },
-  ];
+  const featuredCaseStudies = [
+    {
+      slug: "orbito",
+      name: "Orbito",
+      outcome: "41-Module AI Workspace",
+    },
+    {
+      slug: "oryn-ui",
+      name: "Oryn UI",
+      outcome: "76-Component npm Library",
+    },
+    {
+      slug: "shomes",
+      name: "Shomes",
+      outcome: "Live Spatial Marketplace",
+    },
+  ] as const;
 
 
 
@@ -140,32 +151,39 @@ export function Hero() {
                 onRippleClick={() => notifyAction("hearts", "WHOA—WOBBLY TYPOGRAPHY!!")}
               />
               <div className="text-lg md:text-xl font-mono font-medium tracking-tight text-theme-accent mt-2 leading-snug">
-                <PrecisionDecode text="Full-Stack Systems • Mobile Applications • Agent & AI Integration • GenAI & RAG" duration={750} />
+                <PrecisionDecode text="Full-Stack Web · Mobile Apps · Applied AI Systems" duration={750} />
               </div>
             </div>
           </div>
 
           {/* Introduction Subtitle */}
-          <p className="hero-enter hero-enter-d2 max-w-[36ch] sm:max-w-3xl text-sm sm:text-base md:text-lg text-theme-secondary mb-6 sm:mb-10 leading-relaxed font-sans font-light sm:px-2 text-left sm:text-center">
+          <p className="hero-enter hero-enter-d2 max-w-[36ch] sm:max-w-2xl text-sm sm:text-base md:text-lg text-theme-secondary mb-6 sm:mb-8 leading-relaxed font-sans font-light sm:px-2 text-left sm:text-center">
             <span className="sm:hidden">
-              Shipping high-throughput <strong className="text-theme-primary font-semibold">Next.js</strong> &amp;{" "}
-              <strong className="text-theme-primary font-semibold">React Native</strong> systems alongside automated media pipelines and Bedrock RAG.
+              I build fast <strong className="text-theme-primary font-semibold">Next.js</strong> &amp;{" "}
+              <strong className="text-theme-primary font-semibold">React Native</strong> products alongside automated AI media pipelines—open to full-time and remote contract roles.
             </span>
             <span className="hidden sm:inline">
-              Software Engineer (SDE 1) at NetTantra Technologies with 3+ years of production experience shipping high-throughput web apps, cross-platform mobile applications, automated video generation pipelines, and agentic AI integrations.
+              I engineer fast web and mobile products alongside automated AI video pipelines and retrieval systems—currently SDE 1 at NetTantra Technologies, open to full-time roles and remote contract work.
             </span>
           </p>
 
-          {/* Core Competencies Badges — desktop/tablet */}
-          <div className="hero-enter hero-enter-d3 hidden sm:flex flex-wrap items-center justify-center gap-2.5 mb-10 max-w-3xl">
-            {coreCompetencies.map(({ label, icon: Icon }) => (
-              <div
-                key={label}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-theme-border bg-theme-surface/90 text-xs text-theme-secondary shadow-xs hover:border-theme-accent hover:text-theme-primary transition-colors duration-200 font-mono"
+          {/* Direct Case-Study Entry Points (replaces duplicate stack badges) */}
+          <div className="hero-enter hero-enter-d3 hidden sm:flex flex-wrap items-center justify-center gap-2.5 mb-8 max-w-3xl">
+            {featuredCaseStudies.map((study) => (
+              <Link
+                key={study.slug}
+                href={`/projects/${study.slug}`}
+                onMouseEnter={() => notifyHover("projects", `Inspect ${study.name} case study`)}
+                onMouseLeave={() => notifyHover(null)}
+                className="group/study inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-theme-border bg-theme-surface/90 text-xs text-theme-secondary shadow-xs hover:border-theme-accent hover:text-theme-primary transition-colors duration-200 font-mono"
               >
-                <Icon size={13} className="text-theme-accent flex-shrink-0" />
-                <span>{label}</span>
-              </div>
+                <span className="font-semibold text-theme-primary group-hover/study:text-theme-accent transition-colors">
+                  {study.name}
+                </span>
+                <span aria-hidden="true" className="text-theme-muted">·</span>
+                <span>{study.outcome}</span>
+                <ArrowUpRight size={12} className="text-theme-accent opacity-80 group-hover/study:translate-x-0.5 group-hover/study:-translate-y-0.5 transition-transform" />
+              </Link>
             ))}
           </div>
 
@@ -174,7 +192,7 @@ export function Hero() {
             <div className="flex items-center gap-4 w-full">
               <CoordinateInkButton
                 href="/projects"
-                label="Explore Work"
+                label="View Projects"
                 variant="primary"
                 size="sm"
                 rounded="full"
@@ -218,7 +236,7 @@ export function Hero() {
                 onClick={handleContactScroll}
                 className="inline-flex items-center gap-1 hover:text-theme-primary transition-colors py-1"
               >
-                <span>Contact</span>
+                <span>Contact me</span>
                 <ArrowRight size={12} className="text-theme-accent" />
               </Link>
             </div>
@@ -231,7 +249,7 @@ export function Hero() {
                 href="/projects"
                 onMouseEnter={() => notifyHover("projects", "Let's inspect the shipped systems!")}
                 onMouseLeave={() => notifyHover(null)}
-                label="Explore Work"
+                label="View Projects"
                 variant="primary"
                 size="md"
                 rounded="xl"
@@ -246,7 +264,7 @@ export function Hero() {
                 onMouseEnter={() => notifyHover("hire", "YES! Let's build something awesome together!")}
                 onMouseLeave={() => notifyHover(null)}
                 onClick={handleContactScroll}
-                label="Direct Contact"
+                label="Contact Me"
                 variant="secondary"
                 size="md"
                 rounded="xl"
@@ -279,11 +297,11 @@ export function Hero() {
         <div className="hero-enter hero-enter-d3 sm:hidden w-full pt-3.5 border-t border-theme-border/60 flex items-center justify-start pr-36">
           <button
             type="button"
-            onClick={() => scrollToTarget("#about")}
+            onClick={() => scrollToTarget("#projects")}
             className="inline-flex items-center gap-2 text-[11px] font-mono text-theme-muted hover:text-theme-accent transition-colors cursor-pointer py-0.5 whitespace-nowrap"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-theme-accent/80 flex-shrink-0" />
-            <span>Scroll to explore ↓</span>
+            <span>View featured work ↓</span>
           </button>
         </div>
       </div>

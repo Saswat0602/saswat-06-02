@@ -106,7 +106,7 @@ export function CodebaseLanguageStrip({ initialData }: CodebaseLanguageStripProp
       {/* Animated Stacked Bar (pure CSS transform) */}
       <div
         ref={barRef}
-        className="w-full h-2.5 rounded-full overflow-hidden flex bg-theme-surface-elevated/80 mb-3.5"
+        className="w-full h-2.5 rounded-full overflow-hidden flex bg-theme-elevated/80 mb-3.5"
       >
         {languages.map((item, idx) => {
           const isActive = activeLang?.language === item.language;
