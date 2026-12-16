@@ -26,9 +26,11 @@ export interface ProjectData {
   npm_link?: string;
   role?: string;
   status?: string;
+  platforms?: string[];
   description: string;
   long_description?: string;
   image: string;
+  imageCaption?: string;
   category: string;
   technologies: string[];
   metrics?: string;
@@ -253,82 +255,173 @@ const userData: UserData = {
       code_link: "https://github.com/Saswat0602/Orbito",
       demo_link: "",
       role: "Platform Architect",
-      status: "Turborepo Monorepo • NestJS + Next.js 16",
+      status: "Turborepo Monorepo • Go API + Next.js 16",
+      platforms: ["Next.js 16 Web App", "Go API (@orbito/api-go)", "Admin CLI (orbitoctl)"],
       description:
-        "Production-grade enterprise task and project management platform with conversational AI task execution, in-app DOM browser automation, real-time WebSocket event broadcasting, and multi-view project canvas.",
+        "Production-grade enterprise task and project management platform with conversational AI task execution, in-app DOM browser automation, real-time Socket.IO event rooms, and multi-view project canvas.",
       long_description:
-        "Engineered with Clean Architecture and Domain-Driven Design (DDD) across a Turborepo monorepo (@orbito/backend in NestJS with 41 domain modules and 38 Prisma models / 20 enums, plus @orbito/frontend in Next.js 16). Combines a Linear-style keyboard-first interface with real-time WebSocket rooms (/events), conversational AI command execution via in-app DOM browser automation (browser-agent.ts), LexoRank Kanban, Gantt timelines, and bidirectional Jira & IMAP email-to-task pipelines.",
+        "Engineered with Clean Architecture across a Turborepo monorepo combining a high-throughput Go 1.23 backend (@orbito/api-go built with go-chi/chi/v5, pgx/v5, sqlc, and 36 modular domain packages), a Next.js 16.5 / React 19 frontend (@orbito/frontend), and PostgreSQL 16 + Redis 7 (46 Prisma models, 26 enums). Delivers a keyboard-first workspace with LexoRank Kanban drag-and-drop, Agile sprints & burndown charts, Gantt timelines, conversational AI Copilot with in-app DOM browser automation (BrowserAgent), bidirectional Jira & IMAP/SMTP email-to-task pipelines, and Engine.IO v4 / Socket.IO v4 real-time rooms (/events).",
       image: "/projects/orbito.webp",
+      imageCaption:
+        "Authenticated Orbito Enterprise Kanban board captured from the local Next.js 16 + Go API stack.",
       category: "Applied AI & Systems",
       technologies: [
         "Next.js 16",
-        "NestJS",
+        "React 19",
+        "Go (chi)",
         "TypeScript",
-        "Prisma",
-        "PostgreSQL",
-        "BullMQ",
-        "Redis",
-        "Socket.io",
+        "PostgreSQL 16",
+        "Prisma & sqlc",
+        "Redis 7 & Asynq",
+        "Socket.IO v4",
         "Turborepo",
         "Docker",
-        "Tailwind CSS",
+        "Tailwind CSS v4",
       ],
-      metrics: "41 Domain Modules • 38 Prisma Models • Live WebSocket Rooms",
+      metrics: "36 Go Domain Modules • 46 Prisma Models • Live Socket.IO Rooms",
       pipeline: [
         {
-          label: "@orbito/backend (NestJS)",
-          detail: "41 domain modules, Clean Architecture core (Entity, VO, Repo, UseCase), and 38 Prisma models with 20 enums.",
+          label: "@orbito/api-go (Go 1.23)",
+          detail: "36 modular Handler -> Service -> Repository (sqlc) packages on chi/v5, pgxpool, and the orbitoctl operational CLI.",
         },
         {
           label: "@orbito/frontend (Next.js 16)",
-          detail: "Keyboard-first App Router UI with RTK Query, Socket.io client, and in-app DOM browser agent.",
+          detail: "Keyboard-first App Router UI with RTK Query, TanStack Query, TipTap rich text, dnd-kit LexoRank Kanban, Recharts, and DOM BrowserAgent.",
         },
         {
-          label: "Real-Time & Queues",
-          detail: "Real-time WebSocket /events rooms paired with BullMQ background automations and in-memory fallback.",
+          label: "Real-Time & Workers",
+          detail: "Engine.IO v4 / Socket.IO v4 /events gateway paired with hibiken/asynq Redis workers (in-memory outbox fallback) and robfig/cron/v3 jobs.",
         },
         {
           label: "Enterprise Sync & Security",
-          detail: "Bidirectional Jira sync (SSRF & DNS pinning), Trello import, IMAP email-to-task, AES-256-GCM, and OIDC SSO.",
+          detail: "Encrypted IMAP/SMTP project inbox, Jira & Trello sync guarded by safehttp SSRF CIDR blocking, AES-256-GCM cookies, JWT rotation, and OIDC SSO.",
         },
       ],
       architecture: [
-        "Clean Architecture & DDD monorepo with shared @orbito/types and @orbito/ui workspace packages",
-        "Conversational AI runner with in-app DOM browser automation (browser-agent.ts) for multi-step workflows",
-        "Multi-view project canvas: LexoRank Kanban drag-and-drop, List, Sprint planning, Burndown, Gantt, and Calendar",
-        "Hardened multi-tenant RBAC with AES-256-GCM credential encryption, JWT rotation, and OIDC Single Sign-On",
+        "Turborepo monorepo sharing @orbito/types, @orbito/ui, and strict config packages across the Go API and Next.js 16 frontend",
+        "Conversational AI Copilot with in-app DOM browser automation (DOMDetector, ActionExecutor, BrowserAgent) and MCP context state",
+        "Multi-view project canvas: LexoRank Kanban drag-and-drop, List, Agile Sprints & Burndown, Gantt timelines, and rate-limited public share links",
+        "Multi-tenant RBAC (Organization -> Workspace -> Project) with safehttp SSRF filtering, AES-256-GCM encryption, bcrypt cost 12, and OIDC SSO",
       ],
       highlights: [
-        "Built 41 NestJS domain feature modules backed by 38 relational Prisma models on PostgreSQL 16",
-        "Implemented bidirectional Jira synchronization guarded by strict SSRF and DNS pinning protections",
-        "Engineered trigger-action workflow automations with BullMQ + Redis 7 and Swagger API docs",
+        "Migrated core backend to 36 Go domain modules backed by 46 relational Prisma models (26 enums) and typed sqlc queries on PostgreSQL 16",
+        "Built hybrid asynq Redis + in-memory outbox worker runtime with cron-scheduled IMAP email-to-task ingestion and workflow automations",
+        "Engineered parity test harness, SSRF-safe outbound HTTP client (safehttp), and sub-30MB distroless Go API container builds",
       ],
       caseStudy: {
         problem:
-          "Engineering and operations teams often split work across disconnected Kanban boards, timelines, Jira backlogs, and manual browser workflows—causing context switching and stale state.",
-        audience: "Product engineering teams, tech leads, and operations managers running multi-sprint projects.",
+          "Engineering and operations teams split sprint delivery across disconnected Kanban boards, Gantt timelines, project email inboxes, and manual UI steps—causing context switching, stale task state, and fragile external syncs.",
+        audience: "Product engineering teams, tech leads, and operations managers running multi-workspace sprint delivery.",
         ownership:
-          "Sole platform architect across the Turborepo monorepo—designed the Clean Architecture domain core, 41 NestJS modules, Prisma schema, Next.js 16 frontend, BullMQ automations, and in-app DOM agent.",
+          "Sole platform architect across the Turborepo monorepo—designed the 46-model Prisma schema, migrated the 36-module Go backend (@orbito/api-go + sqlc + asynq + Socket.IO v4), and built the Next.js 16 frontend and DOM BrowserAgent.",
         engagementContext: "Open-source full-stack architecture (public GitHub repository)",
         tradeoffs: [
           {
-            decision: "Clean Architecture & DDD module boundaries over rapid CRUD controllers",
+            decision: "Go API (@orbito/api-go) with chi + sqlc over keeping a Node/NestJS backend runtime",
             rationale:
-              "Separated domain entities, value objects, and repositories across 41 NestJS modules so Jira sync, IMAP task intake, and AI command execution share uniform RBAC and validation.",
+              "Compiled a <30MB distroless binary with typed sqlc queries, pgxpool pooling, and native Socket.IO v4 + asynq workers for predictable concurrency and low memory overhead while verifying routes against a parity harness.",
           },
           {
-            decision: "BullMQ + Redis 7 queues paired with an in-memory fallback",
+            decision: "Hybrid hibiken/asynq Redis worker runtime paired with an in-memory outbox fallback",
             rationale:
-              "Delivered durable background automation retries in production setups while keeping local evaluation zero-config without external queue infrastructure.",
+              "Delivered durable background retries for bulk CSV imports, workflow automations, and IMAP email polling in Redis-backed deployments while keeping minimal local setups runnable.",
           },
           {
-            decision: "SSRF subnet filtering and DNS pinning on outbound Jira/webhook requests",
+            decision: "In-app DOM BrowserAgent + safehttp CIDR filtering over external headless scraping",
             rationale:
-              "Blocked loopback, private RFC 1918, and cloud metadata endpoints at the HTTP adapter boundary before dispatching outbound sync calls.",
+              "Executed conversational AI UI steps inside the authenticated React session with abort/failure guards while blocking private RFC 1918 and metadata endpoints at the Go outbound HTTP layer.",
           },
         ],
         evidenceNote:
-          "Source code, 38-model Prisma schema, Clean Architecture modules, and Swagger specifications are publicly inspectable in the Orbito GitHub repository; runtime latency depends on host topology.",
+          "36 Go domain modules, 46-model Prisma schema (26 enums), sqlc queries, and parity test suite are inspectable in the Orbito repository; local Next.js 16 + Go API stack verified running live against seeded PostgreSQL.",
+      },
+    },
+    {
+      slug: "knowly",
+      project_name: "Knowly — Enterprise AI Knowledge & Autonomous RAG Platform",
+      code_link: "https://github.com/Saswat0602/Knowly",
+      demo_link: "",
+      role: "AI Systems Architect",
+      status: "Turborepo Monorepo • NestJS + FastAPI + Next.js 15",
+      platforms: ["Next.js 15 Studio (oryn-ui)", "NestJS 11 + BullMQ API", "Python FastAPI RAG Service"],
+      description:
+        "Multi-tenant enterprise AI Knowledge & RAG platform combining hybrid pgvector + ChromaDB retrieval, FlashRank cross-encoder reranking, LangGraph deep research agents, MCP server/client orchestration, and deterministic citation verification.",
+      long_description:
+        "Architected as a pnpm + Turborepo monorepo uniting four runtime apps (apps/web in Next.js 15 + React 19 styled with oryn-ui, apps/api in NestJS 11 with 15 domain modules, apps/worker running BullMQ ingestion queues, and apps/rag-service in Python FastAPI with RapidOCR, PyPDF, Trafilatura, ChromaDB, and FlashRank) alongside shared @knowly/ai-core and @knowly/database (15 Prisma models on PostgreSQL + pgvector) packages. Decouples asynchronous S3/MinIO document ingestion from low-latency RAG streaming, multi-provider LLM routing with CircuitBreaker fallback, LangGraph deep-research state machines with PostgreSQL checkpoints, human-in-the-loop agent approvals, encrypted workspace key vaults, and automated RAG benchmark evaluations.",
+      image: "/projects/knowly.webp",
+      imageCaption:
+        "Live Knowly Studio RAG workspace captured locally showing verified inline citations, stage latencies, and groundedness telemetry.",
+      category: "Agentic AI & RAG",
+      technologies: [
+        "Next.js 15",
+        "NestJS 11",
+        "Python FastAPI",
+        "TypeScript",
+        "PostgreSQL & pgvector",
+        "ChromaDB",
+        "LangGraph",
+        "BullMQ & Redis",
+        "FlashRank",
+        "MCP SDK",
+        "Turborepo",
+        "oryn-ui",
+      ],
+      metrics: "Hybrid RRF + FlashRank • LangGraph Deep Research • MCP + Evals",
+      pipeline: [
+        {
+          label: "01. Async Ingestion (BullMQ + S3)",
+          detail: "Uploads stored in MinIO/S3 enqueue BullMQ worker jobs calling FastAPI for PDF/DOCX/OCR extraction, chunking, and pgvector + ChromaDB indexing.",
+        },
+        {
+          label: "02. Hybrid RRF & Reranking",
+          detail: "Combines semantic vector search and keyword retrieval via Reciprocal Rank Fusion, then refines top-K context with FlashRank cross-encoder reranking.",
+        },
+        {
+          label: "03. Resilient LangGraph Agents",
+          detail: "Orchestrates Standard, Agentic, and Deep Research graphs with PostgreSQL checkpointers, HITL approvals, CircuitBreaker LLM fallback, and MCP tools.",
+        },
+        {
+          label: "04. Grounding Guard & Evals",
+          detail: "Sanitizes retrieved text against prompt injection (<untrusted_tool_data>), strips phantom inline [n] citations, and tracks Context Recall & Groundedness.",
+        },
+      ],
+      architecture: [
+        "Decoupled 4-app Turborepo monorepo (Next.js 15 Studio, NestJS 11 API, BullMQ Worker, Python FastAPI RAG service) with shared @knowly/ai-core and @knowly/shared contracts",
+        "Multi-provider LLM gateway (OpenAI, Anthropic, Gemini, Groq, OpenRouter) protected by CircuitBreaker resilience, Redis rate-limiting, and encrypted workspace key vault",
+        "MCP Server & External MCP Client integration (@modelcontextprotocol/sdk) with scoped kn_live_ API keys, data connectors, and embeddable public widgets",
+        "W3C traceparent propagation, Prometheus /metrics on both NestJS and FastAPI, audit logs, token/USD spend tracking, and persisted evaluation benchmark suites",
+      ],
+      highlights: [
+        "Built deterministic inline citation verification and <untrusted_tool_data> prompt-injection isolation in @knowly/ai-core",
+        "Engineered 3 execution modes (Standard Hybrid RAG, Agentic with HITL approvals, and cyclical LangGraph Deep Research) in one Studio UI",
+        "Shipped automated RAG evaluation suites scoring Context Recall, Citation Accuracy, Groundedness, and p50/p95 stage latencies",
+      ],
+      caseStudy: {
+        problem:
+          "Enterprise knowledge assistants frequently suffer from stalled uploads during large PDF ingestion, unverified citations, single-provider outages, and opaque retrieval latency without measurable groundedness benchmarks.",
+        audience: "Engineering teams, knowledge managers, and AI platform builders deploying multi-tenant RAG & MCP workflows.",
+        ownership:
+          "Sole architect across the pnpm Turborepo monorepo—designed the 15-model PostgreSQL + pgvector schema, NestJS API, BullMQ worker, Python FastAPI + FlashRank service, @knowly/ai-core LangGraph & citation verifier, and Next.js 15 Studio UI.",
+        engagementContext: "Open-source multi-service AI platform (public GitHub repository)",
+        tradeoffs: [
+          {
+            decision: "Decoupled BullMQ + Python FastAPI ingestion service over in-process Next.js/NestJS parsing",
+            rationale:
+              "Isolated CPU-heavy RapidOCR, PyPDF, Trafilatura extraction, and FlashRank cross-encoder scoring inside a dedicated FastAPI service while NestJS + BullMQ manage retries, S3/MinIO storage, and non-blocking streaming.",
+          },
+          {
+            decision: "Dual pgvector + ChromaDB retrieval with deterministic citation verification",
+            rationale:
+              "Paired transactional PostgreSQL tenant isolation and document chunks with fast ChromaDB vector queries and a post-generation verifier that strips orphaned [n] citations before rendering.",
+          },
+          {
+            decision: "Built-in RAG Evaluation Suite & stage-level latency telemetry alongside chat",
+            rationale:
+              "Measured Query Rewrite, Hybrid Retrieval, Cross-Encoder Rerank, and Groundedness per turn so prompt or chunking changes can be benchmarked against persisted test suites.",
+          },
+        ],
+        evidenceNote:
+          "All four apps, 15-model Prisma schema, FastAPI OCR/FlashRank service, @knowly/ai-core LangGraph & citation verifier tests, and Studio UI are inspectable in the Knowly GitHub repository (verified running locally with seeded knowledge base and evaluation runs).",
       },
     },
     {
@@ -588,38 +681,95 @@ const userData: UserData = {
     },
     {
       slug: "foodshare-network",
-      project_name: "FoodShare Network",
-      code_link: "",
+      project_name: "FoodShare Network — Web & Mobile Redistribution Platform",
+      code_link: "https://github.com/Saswat0602/FoodShare-Network",
       demo_link: "",
-      role: "Mobile & Fullstack Developer",
-      status: "Full-Stack Web & Mobile",
+      role: "Full-Stack & Mobile Engineer",
+      status: "Web + Mobile App (iOS & Android)",
+      platforms: [
+        "Next.js 16 Web App",
+        "React Native 0.80 Mobile App (iOS & Android)",
+        "NestJS 11 + Prisma API",
+      ],
       description:
-        "A comprehensive food sharing and redistribution platform connecting donors, recipients, and volunteers with smart scheduling, impact analytics, real-time tracking, and role-based route security.",
+        "Multi-platform food sharing and surplus redistribution platform spanning a Next.js 16 web portal, a React Native 0.80 mobile app (iOS & Android), and an 18-module NestJS + Prisma API with smart matching, pickup scheduling, gamification, and sustainability analytics.",
       long_description:
-        "Developed FoodShare Network, a community food donation and redistribution platform connecting donors with local non-profits and volunteer couriers. Built cross-platform mobile interfaces with React Native and an administrative web dashboard with Next.js, coordinating food listings, pickup scheduling, and role-based route security.",
+        "Architected as an npm workspace monorepo uniting web and mobile clients around one 39-model PostgreSQL + Prisma 6 schema (15 enums). The NestJS 11 backend (server/) runs 18 domain modules covering auth (JWT + Google OAuth), donations, claims, volunteer pickups, smart matching, sustainability impact, gamification, document verification, and admin moderation with Redis, Bull queues, AWS S3 + Sharp media optimization, Firebase Admin push notifications, and Swagger docs. The Next.js 16.1 web app (food_share_web/) pairs Redux Toolkit, Radix UI, and Recharts with a 10-page Admin Panel, while the React Native 0.80 mobile app (food_share/) delivers native iOS & Android workflows with React Navigation, Redux Persist, React Native Maps geolocation, biometric Keychain auth, FlashList, and 4-tab Smart Matching.",
       image: "/projects/foodshare-network.webp",
+      imageCaption:
+        "Authenticated Claims Management view captured from the Next.js Web app; this monorepo also ships a full React Native 0.80 Mobile App (iOS & Android).",
       category: "Mobile & Full Stack",
       technologies: [
-        "Next.js",
-        "React Native",
+        "Next.js 16",
+        "React Native 0.80",
+        "NestJS 11",
         "TypeScript",
-        "Tailwind CSS",
-        "Context API",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
+        "PostgreSQL",
+        "Prisma 6",
+        "Redis & Bull",
+        "Redux Toolkit",
+        "Tailwind CSS v4",
+        "React Native Maps",
+        "Firebase",
+        "AWS S3",
+      ],
+      metrics: "Web + Mobile App (iOS & Android) • 18 NestJS Modules • 39 Prisma Models",
+      pipeline: [
+        {
+          label: "server/ (NestJS 11 + Prisma 6)",
+          detail: "18 domain modules (auth, donations, claims, pickups, matching, sustainability, gamification, verification, admin) on 39 PostgreSQL models, Redis, and Bull.",
+        },
+        {
+          label: "food_share_web/ (Next.js 16.1)",
+          detail: "Multi-role web portal (Donors, Food Banks, Volunteers, Admins) with Redux Toolkit, Radix UI, Recharts impact charts, and 10 admin routes.",
+        },
+        {
+          label: "food_share/ (React Native 0.80)",
+          detail: "Cross-platform iOS & Android mobile app with React Navigation, Redux Persist, React Native Maps, biometric Keychain auth, FlashList, and Firebase push.",
+        },
+        {
+          label: "Smart Matching & Sustainability",
+          detail: "Relevance scoring across dietary allergens, food categories, and urgency paired with CO2/waste-prevented metrics, streaks, badges, and leaderboards.",
+        },
       ],
       architecture: [
-        "Frictionless Donor Workflows: Multi-step contribution intake pipeline with automatic form persistence",
-        "Cross-Platform Coordination: Next.js administrative command dashboard paired with React Native mobile client",
-        "Role-Based Security: JWT-authenticated route guards distinguishing donors, volunteer couriers, and recipients",
-        "State Management: Predictable client state synchronization using React Context API",
+        "Three-app npm monorepo (server/, food_share_web/, food_share/) sharing a 39-model PostgreSQL schema and REST contracts",
+        "Smart Matching Engine scoring active donations against recipient dietary restrictions, preferred categories, and expiration urgency",
+        "React Native 0.80 mobile companion app with offline Redux Persist cache, biometric Keychain unlock, React Native Maps pickup views, and FCM alerts",
+        "Hardened NestJS API with Helmet CSP, multi-tier Throttler rate limits, SanitizationMiddleware, JWT refresh rotation, Google OAuth, and AWS S3 + Sharp",
       ],
       highlights: [
-        "Streamlined donor intake workflows connecting community donors with local distribution centers",
-        "Responsive cross-platform interface supporting mobile and desktop users",
-        "Coordinated community food redistribution across food banks and volunteer networks",
+        "Built both a Next.js 16 web portal and a React Native (iOS & Android) mobile app powered by one 18-module NestJS + Prisma backend",
+        "Engineered full donation -> claim -> volunteer pickup -> verification workflows alongside a 10-page Admin moderation & system health suite",
+        "Implemented sustainability tracking (CO2 saved, money saved, food waste prevented) and gamification (levels, streaks, badges, leaderboards)",
       ],
+      caseStudy: {
+        problem:
+          "Surplus food from individual donors and commercial kitchens often expires before local food banks and volunteer couriers can match dietary constraints, verify pickups, and coordinate logistics across desktop and mobile.",
+        audience: "Food donors, charities/food banks, volunteer couriers, and platform moderators on both web and mobile.",
+        ownership:
+          "Full-stack & mobile engineer across the monorepo—built the 18-module NestJS + Prisma backend, the Next.js 16 web & Admin Dashboard, and the React Native 0.80 iOS/Android mobile client.",
+        engagementContext: "Open-source Web + Mobile monorepo (public GitHub repository)",
+        tradeoffs: [
+          {
+            decision: "Shared NestJS + PostgreSQL API serving both Next.js Web and React Native Mobile",
+            rationale:
+              "Kept authentication (JWT refresh rotation + Google OAuth), claim state transitions, smart matching scores, and sustainability calculations consistent across web and mobile without duplicating business rules.",
+          },
+          {
+            decision: "Dedicated React Native 0.80 mobile app alongside Next.js Web rather than a web-only PWA",
+            rationale:
+              "Enabled native biometric Keychain authentication, React Native Maps geolocation, FlashList feed performance, and Firebase push notifications for couriers and donors on the move.",
+          },
+          {
+            decision: "Dedicated ImpactStat, Streak, and DonationAnalytics models alongside transactional Claims",
+            rationale:
+              "Served gamification leaderboards, carbon/waste impact metrics, and admin time-series dashboards without expensive runtime aggregation across raw logs.",
+          },
+        ],
+        evidenceNote:
+          "All 18 NestJS modules, 39-model Prisma schema (15 enums), Next.js web routes, and React Native mobile screens are inspectable in the FoodShare-Network repository (NestJS API + Next.js web verified running locally against seeded PostgreSQL).",
+      },
     },
     {
       slug: "attendance-app",

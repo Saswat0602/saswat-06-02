@@ -9,7 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: "Production Projects & AI Systems | Saswat Ranjan Mohanty",
   description:
-    "Case studies and production systems by Saswat Ranjan Mohanty: Orbito workspace platform, AI Learning Platform, Oryn UI component library, and Shomes spatial real estate marketplace.",
+    "Case studies and production systems by Saswat Ranjan Mohanty: Orbito workspace platform, Knowly AI RAG platform, Oryn UI component library, FoodShare Network, and Shomes spatial real estate marketplace.",
   path: "/projects",
 });
 

@@ -22,7 +22,7 @@ const CURATED_REPOS: Array<{
 }> = [
   {
     name: "Orbito",
-    tagline: "Enterprise task & project management platform with conversational AI and browser automation.",
+    tagline: "Enterprise task & project management platform (Go API + Next.js 16) with AI Copilot and DOM automation.",
     defaultLang: "TypeScript",
     url: "https://github.com/Saswat0602/Orbito",
   },
@@ -46,7 +46,7 @@ const CURATED_REPOS: Array<{
   },
   {
     name: "FoodShare-Network",
-    tagline: "Mobile community food-sharing network and donation management system in React Native.",
+    tagline: "Food redistribution platform spanning Next.js 16 web, React Native mobile app, and NestJS + Prisma API.",
     defaultLang: "TypeScript",
     url: "https://github.com/Saswat0602/FoodShare-Network",
   },

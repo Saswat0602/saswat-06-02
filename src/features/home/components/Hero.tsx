@@ -55,7 +55,7 @@ export function Hero() {
     {
       slug: "orbito",
       name: "Orbito",
-      outcome: "41-Module AI Workspace",
+      outcome: "36-Module Go + AI Workspace",
     },
     {
       slug: "oryn-ui",

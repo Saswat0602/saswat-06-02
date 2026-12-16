@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { userData } from "@/lib/data";
-import { Search, ExternalLink, ArrowRight, Sparkles, Filter, Package } from "lucide-react";
+import { Search, ExternalLink, ArrowRight, Sparkles, Filter, Package, Smartphone } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
@@ -143,23 +143,39 @@ export function ProjectsCatalog() {
                   <div className="absolute inset-0 bg-gradient-to-t from-theme-surface via-theme-surface/40 to-transparent" />
 
                   {/* Top Badges */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                    <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border bg-theme-surface/90 text-theme-accent font-mono">
-                      {project.category}
-                    </span>
-                    <span className="text-xs text-theme-muted font-mono">
-                      0{index + 1}
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border bg-theme-surface/90 text-theme-accent font-mono">
+                        {project.category}
+                      </span>
+                      {project.platforms?.some((p) => p.toLowerCase().includes("mobile")) && (
+                        <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wider rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono backdrop-blur-xs">
+                          <Smartphone size={10} />
+                          <span>+ Mobile App</span>
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs text-theme-muted font-mono shrink-0">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
                 </div>
 
                 {/* Mobile-only compact header badge row (image-free) */}
                 <div className="md:hidden px-4 pt-4 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border bg-theme-accent-subtle text-theme-accent font-mono">
-                    {project.category}
-                  </span>
-                  <span className="text-xs text-theme-muted font-mono">
-                    0{index + 1}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider rounded-full border border-theme-border bg-theme-accent-subtle text-theme-accent font-mono">
+                      {project.category}
+                    </span>
+                    {project.platforms?.some((p) => p.toLowerCase().includes("mobile")) && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wider rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono">
+                        <Smartphone size={10} />
+                        <span>+ Mobile App</span>
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-xs text-theme-muted font-mono shrink-0">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 

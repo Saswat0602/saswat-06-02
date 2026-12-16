@@ -659,7 +659,8 @@ export const CLONE_DUEL_SCRIPTS: ReadonlyArray<readonly [string, string, string,
 ] as const;
 
 const PROJECT_QUIPS_BY_SLUG: Record<string, string> = {
-  orbito: "Clean Architecture, LexoRank Kanban & in-app DOM automation. Zero lag, pure velocity.",
+  orbito: "Clean Architecture, Go API, LexoRank Kanban & in-app DOM automation. Zero lag, pure velocity.",
+  knowly: "Hybrid pgvector + ChromaDB RAG, FlashRank reranking & LangGraph deep research with verified citations.",
   "reviewsage-ai": "LangGraph multi-agent deep research with verified citations—zero phantom links!",
   "oryn-ui": "Published npm component kit with 75+ primitives and crispy zero-runtime motion.",
   "ai-learning-platform": "Streaming AWS Bedrock tutoring & automated HeyGen/FFmpeg video pipelines.",
@@ -685,7 +686,7 @@ function mapProjectToCompanionCard(project: ProjectData, index: number): Compani
   };
 }
 
-const FEATURED_SLUGS = new Set(["orbito", "reviewsage-ai", "oryn-ui"]);
+const FEATURED_SLUGS = new Set(["orbito", "knowly", "oryn-ui"]);
 const curatedProjects = userData.Projects.filter((p) => FEATURED_SLUGS.has(p.slug));
 const fallbackProjects = curatedProjects.length >= 3 ? curatedProjects : userData.Projects.slice(0, 3);
 

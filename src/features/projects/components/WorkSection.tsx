@@ -33,7 +33,7 @@ const PROJECT_CARD_WIDTH_CLASS = "w-[86vw] lg:w-[82vw] max-w-[860px]";
 const EXPLORE_CARD_WIDTH_CLASS = "w-[320px] lg:w-[340px]";
 const FEATURED_SLUGS = [
   "orbito",
-  "ai-learning-platform",
+  "knowly",
   "oryn-ui",
   "shomes",
 ] as const;

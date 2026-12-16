@@ -15,6 +15,8 @@ import {
   Target,
   Scale,
   FileCheck2,
+  Smartphone,
+  Monitor,
 } from "lucide-react";
 import { GitHubRepoBadge } from "./GitHubRepoBadge";
 import { CoordinateInkButton } from "@/components/ui/CoordinateInkButton";
@@ -70,6 +72,27 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
             {project.description}
           </p>
 
+          {project.platforms && project.platforms.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              {project.platforms.map((platform) => {
+                const isMobile = platform.toLowerCase().includes("mobile");
+                return (
+                  <span
+                    key={platform}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-mono ${
+                      isMobile
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium"
+                        : "border-theme-border bg-theme-surface text-theme-secondary"
+                    }`}
+                  >
+                    {isMobile ? <Smartphone size={11} /> : <Monitor size={11} className="text-theme-accent" />}
+                    <span>{platform}</span>
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
             {hasDistinctDemo && project.demo_link && (
@@ -118,17 +141,24 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
 
         {/* Clean Visual Cover */}
         {project.image && (
-          <div className="relative w-full h-[200px] xs:h-[240px] sm:h-[340px] md:h-[380px] rounded-2xl overflow-hidden border border-theme-border/70 mb-10 sm:mb-12">
-            <Image
-              src={project.image}
-              alt={project.project_name}
-              fill
-              sizes="(max-width: 768px) 100vw, 1024px"
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-theme-base/80 via-transparent to-transparent" />
-          </div>
+          <figure className="mb-10 sm:mb-12">
+            <div className="relative w-full h-[200px] xs:h-[240px] sm:h-[340px] md:h-[380px] rounded-2xl overflow-hidden border border-theme-border/70">
+              <Image
+                src={project.image}
+                alt={project.project_name}
+                fill
+                sizes="(max-width: 768px) 100vw, 1024px"
+                className="object-cover object-top"
+                preload
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-theme-base/80 via-transparent to-transparent" />
+            </div>
+            {project.imageCaption && (
+              <figcaption className="mt-2.5 text-[11px] sm:text-xs font-mono text-theme-muted">
+                {project.imageCaption}
+              </figcaption>
+            )}
+          </figure>
         )}
 
         {/* Editorial Content + Clean Metadata Sidebar */}
@@ -325,6 +355,22 @@ export function ProjectDetailView({ project, allProjects }: ProjectDetailViewPro
                   {project.role || "Fullstack Engineer"}
                 </span>
               </div>
+
+              {project.platforms && project.platforms.length > 0 && (
+                <div className="flex flex-col gap-1.5 py-2.5 border-b border-theme-border/50">
+                  <span className="text-theme-muted">Platforms</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.platforms.map((platform) => (
+                      <span
+                        key={platform}
+                        className="px-2 py-0.5 rounded bg-theme-elevated border border-theme-border/70 text-[11px] text-theme-primary"
+                      >
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div>
