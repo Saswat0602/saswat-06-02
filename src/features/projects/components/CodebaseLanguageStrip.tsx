@@ -52,7 +52,7 @@ export function CodebaseLanguageStrip({ initialData }: CodebaseLanguageStripProp
   }, [initialData]);
 
   const languages = useMemo<LanguageStat[]>(
-    () => (data?.languages || []).slice(0, 6),
+    () => data?.languages || [],
     [data?.languages]
   );
 
@@ -98,12 +98,14 @@ export function CodebaseLanguageStrip({ initialData }: CodebaseLanguageStripProp
               {activeLang.count === 1 ? "repo" : "repos"})
             </span>
           ) : (
-            `${data?.totalContributions?.toLocaleString() ?? "0"} commits · ${data?.publicRepos ?? 0} repos`
+            `${data?.totalContributions?.toLocaleString() ?? "0"} commits · ${
+              data?.activeReposLastYear ?? data?.publicRepos ?? 0
+            } active repos (1 yr)`
           )}
         </span>
       </div>
 
-      {/* Animated Stacked Bar (pure CSS transform) */}
+      {/* Animated Stacked Bar (pure CSS transform — guaranteed 100% width fill) */}
       <div
         ref={barRef}
         className="w-full h-2.5 rounded-full overflow-hidden flex bg-theme-elevated/80 mb-3.5"
@@ -111,6 +113,7 @@ export function CodebaseLanguageStrip({ initialData }: CodebaseLanguageStripProp
         {languages.map((item, idx) => {
           const isActive = activeLang?.language === item.language;
           const isDimmed = Boolean(activeLang && activeLang.language !== item.language);
+          const isLast = idx === languages.length - 1;
 
           return (
             <button
@@ -125,7 +128,7 @@ export function CodebaseLanguageStrip({ initialData }: CodebaseLanguageStripProp
                 )
               }
               style={{
-                width: `${item.percentage}%`,
+                flex: isLast ? "1 1 0%" : `0 0 ${item.percentage}%`,
                 backgroundColor: item.color,
                 transformOrigin: "left center",
                 transform: barVisible ? "scaleX(1)" : "scaleX(0)",

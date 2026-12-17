@@ -478,10 +478,11 @@ export function GitHubContributionGraph({ initialData }: GitHubContributionGraph
             <span className="text-slate-500">
               {hoveredLang ? (
                 <span className="text-sky-300 font-medium transition-colors">
-                  {hoveredLang.language} • {hoveredLang.percentage}% ({hoveredLang.count} repos)
+                  {hoveredLang.language} • {hoveredLang.percentage}% ({hoveredLang.count}{" "}
+                  {hoveredLang.count === 1 ? "repo" : "repos"})
                 </span>
               ) : (
-                `Last 12 months • ${data?.publicRepos || 55} active repos`
+                `Last 12 months • ${data?.activeReposLastYear ?? data?.publicRepos ?? 51} active repos`
               )}
             </span>
           </div>
@@ -523,9 +524,10 @@ export function GitHubContributionGraph({ initialData }: GitHubContributionGraph
 
             {/* The Stacked Bar */}
             <div className="w-full h-2.5 sm:h-3 rounded-full overflow-hidden flex bg-[#0e131d] border border-[#1b2333] p-[1px] relative cursor-pointer">
-              {languageSegments.map((item) => {
+              {languageSegments.map((item, idx) => {
                 const isHovered = hoveredLang?.language === item.language;
                 const isOtherHovered = hoveredLang && hoveredLang.language !== item.language;
+                const isLast = idx === languageSegments.length - 1;
 
                 return (
                   <div
@@ -554,7 +556,7 @@ export function GitHubContributionGraph({ initialData }: GitHubContributionGraph
                       )
                     }
                     style={{
-                      width: `${item.percentage}%`,
+                      flex: isLast ? "1 1 0%" : `0 0 ${item.percentage}%`,
                       backgroundColor: item.color,
                     }}
                     className={`h-full transition-all duration-200 ${
@@ -572,7 +574,7 @@ export function GitHubContributionGraph({ initialData }: GitHubContributionGraph
 
           {/* Curated Interactive Language Pills */}
           <div className="flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
-            {languageSegments.slice(0, 6).map((item) => {
+            {languageSegments.map((item) => {
               const isHovered = hoveredLang?.language === item.language;
               return (
                 <button

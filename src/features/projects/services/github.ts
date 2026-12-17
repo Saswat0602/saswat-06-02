@@ -5,6 +5,9 @@ export interface GitHubRepoStats {
   forks: number;
   language: string | null;
   updatedAt: string;
+  pushedAt?: string;
+  createdAt?: string;
+  fork?: boolean;
   url: string;
   description: string | null;
   openIssues: number;
@@ -22,6 +25,7 @@ export interface GitHubContributionsData {
   currentStreak: number;
   activeDays: number;
   publicRepos: number;
+  activeReposLastYear?: number;
   languages: LanguageStat[];
   contributions: ContributionDay[];
   lastFetchedAt?: string;
@@ -36,10 +40,11 @@ export interface LanguageStat {
 
 const LANGUAGE_COLORS: Record<string, string> = {
   TypeScript: "#38bdf8", // Matte Blueprint Cyan
+  Go: "#00ADD8", // Official Go Cyan
+  Svelte: "#ff3e00", // Svelte Flame Orange
   JavaScript: "#eab308", // Matte Amber Sand
   Python: "#2dd4bf", // Matte Sage Teal
   Rust: "#fb923c", // Matte Terracotta
-  Go: "#00ADD8", // Official Go Cyan
   HTML: "#f97316", // Matte Warm Ochre
   CSS: "#818cf8", // Matte Slate Indigo
   Swift: "#fb7185", // Matte Coral
@@ -50,6 +55,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   "C++": "#6366f1", // Matte Iris
   Docker: "#2496ED", // Docker Blue
   Dockerfile: "#2496ED", // Docker Blue
+  Other: "#64748b", // Matte Neutral Slate
 };
 
 export function getLanguageColor(language: string | null): string {
@@ -79,20 +85,22 @@ interface GitHubApiRawRepo {
   forks_count?: number;
   language?: string | null;
   updated_at: string;
+  pushed_at?: string;
+  created_at?: string;
+  fork?: boolean;
   html_url: string;
   description?: string | null;
   open_issues_count?: number;
 }
 
-// Fallback curated distribution if GitHub API is rate-limited on serverless IP
+// Fallback curated distribution (commit-weighted last 12 months; strictly sums to 100%)
 const FALLBACK_LANGUAGES: LanguageStat[] = [
-  { language: "TypeScript", count: 11, percentage: 53, color: "#38bdf8" },
-  { language: "Go", count: 2, percentage: 14, color: "#00ADD8" },
-  { language: "JavaScript", count: 9, percentage: 10, color: "#eab308" },
-  { language: "Docker", count: 7, percentage: 8, color: "#2496ED" },
-  { language: "Python", count: 3, percentage: 8, color: "#2dd4bf" },
-  { language: "Shell", count: 5, percentage: 4, color: "#84cc16" },
-  { language: "HTML", count: 2, percentage: 3, color: "#f97316" },
+  { language: "TypeScript", count: 12, percentage: 70, color: "#38bdf8" },
+  { language: "Go", count: 1, percentage: 23, color: "#00ADD8" },
+  { language: "Svelte", count: 2, percentage: 4, color: "#ff3e00" },
+  { language: "CSS", count: 11, percentage: 1, color: "#818cf8" },
+  { language: "JavaScript", count: 11, percentage: 1, color: "#eab308" },
+  { language: "Python", count: 2, percentage: 1, color: "#2dd4bf" },
 ];
 
 function getAuthHeaders(): HeadersInit {
@@ -125,10 +133,13 @@ export async function getGitHubReposMap(
   forceFresh = false
 ): Promise<Record<string, GitHubRepoStats>> {
   try {
-    const res = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`, {
-      headers: getAuthHeaders(),
-      ...(forceFresh ? { cache: "no-store" as const } : { next: { revalidate: 600 } }),
-    });
+    const res = await fetch(
+      `https://api.github.com/users/${username}/repos?per_page=100&type=owner&sort=pushed`,
+      {
+        headers: getAuthHeaders(),
+        ...(forceFresh ? { cache: "no-store" as const } : { next: { revalidate: 600 } }),
+      }
+    );
 
     if (!res.ok) {
       return {};
@@ -147,6 +158,9 @@ export async function getGitHubReposMap(
         forks: repo.forks_count ?? 0,
         language: repo.language ?? null,
         updatedAt: repo.updated_at,
+        pushedAt: repo.pushed_at,
+        createdAt: repo.created_at,
+        fork: repo.fork,
         url: repo.html_url,
         description: repo.description ?? null,
         openIssues: repo.open_issues_count ?? 0,
@@ -173,7 +187,9 @@ interface RawContributionsResponse {
 
 interface GraphQLTelemetry {
   contributions: ContributionDay[];
+  totalContributions?: number;
   publicRepos?: number;
+  activeReposLastYear?: number;
   languages?: LanguageStat[];
 }
 
@@ -182,32 +198,88 @@ function buildNormalizedLanguages(
   repoCounts: Record<string, number>
 ): LanguageStat[] {
   const totalBytes = Object.values(byteTotals).reduce((a, b) => a + b, 0);
-  const totalRepos = Object.values(repoCounts).reduce((a, b) => a + b, 0);
-
-  if (totalBytes <= 0 || totalRepos <= 0) {
+  if (totalBytes <= 0) {
     return FALLBACK_LANGUAGES;
   }
 
-  const list = Object.keys(repoCounts).map((lang) => {
-    const byteShare = (byteTotals[lang] || 0) / totalBytes;
-    const repoShare = (repoCounts[lang] || 0) / totalRepos;
-    const hybrid = byteShare * 0.55 + repoShare * 0.45;
+  const sorted = Object.entries(byteTotals)
+    .filter(([, bytes]) => bytes > 0)
+    .map(([language, bytes]) => ({
+      language,
+      bytes,
+      count: repoCounts[language] || 0,
+      share: (bytes / totalBytes) * 100,
+    }))
+    .sort((a, b) => b.bytes - a.bytes);
+
+  const meaningful = sorted.filter((item) => item.share >= 0.8);
+  const meaningfulTop6 = meaningful.slice(0, 6);
+  const top6TailBytes = sorted
+    .filter((item) => !meaningfulTop6.some((m) => m.language === item.language))
+    .reduce((acc, item) => acc + item.bytes, 0);
+  const top6TailShare = (top6TailBytes / totalBytes) * 100;
+
+  let displayEntries: typeof sorted;
+  if (meaningful.length > 0 && meaningful.length <= 6 && top6TailShare < 0.8) {
+    displayEntries = meaningfulTop6;
+  } else {
+    const primary = (meaningful.length > 0 ? meaningful : sorted).slice(0, 5);
+    const primarySet = new Set(primary.map((item) => item.language));
+    const tail = sorted.filter((item) => !primarySet.has(item.language));
+    const tailBytes = tail.reduce((acc, item) => acc + item.bytes, 0);
+    const tailShare = (tailBytes / totalBytes) * 100;
+    displayEntries = [...primary];
+    if (tailBytes > 0 && tailShare >= 0.8) {
+      const tailCount = tail.reduce((maxCount, item) => Math.max(maxCount, item.count), 1);
+      displayEntries.push({
+        language: "Other",
+        bytes: tailBytes,
+        count: tailCount,
+        share: tailShare,
+      });
+    }
+  }
+
+  const baseTotal = displayEntries.reduce((acc, item) => acc + item.bytes, 0);
+  if (baseTotal <= 0) {
+    return FALLBACK_LANGUAGES;
+  }
+
+  // Largest Remainder apportionment so integer percentages strictly sum to 100%
+  const exactItems = displayEntries.map((item) => {
+    const exact = (item.bytes / baseTotal) * 100;
+    const floorPct = Math.floor(exact);
     return {
-      language: lang,
-      count: repoCounts[lang],
-      rawPercentage: hybrid * 100,
+      language: item.language,
+      count: item.count,
+      percentage: floorPct,
+      remainder: exact - floorPct,
     };
   });
 
-  const rawSum = list.reduce((a, b) => a + b.rawPercentage, 0);
-  const normalized: LanguageStat[] = list
+  let remaining = 100 - exactItems.reduce((acc, item) => acc + item.percentage, 0);
+  for (const item of exactItems) {
+    if (item.percentage === 0 && remaining > 0) {
+      item.percentage = 1;
+      item.remainder = -1;
+      remaining--;
+    }
+  }
+
+  const byRemainder = [...exactItems].sort((a, b) => b.remainder - a.remainder);
+  for (let i = 0; remaining > 0 && byRemainder.length > 0; i = (i + 1) % byRemainder.length) {
+    byRemainder[i].percentage += 1;
+    remaining--;
+  }
+
+  const normalized: LanguageStat[] = exactItems
+    .filter((item) => item.percentage > 0)
     .map((item) => ({
       language: item.language,
       count: item.count,
-      percentage: Math.max(1, Math.round((item.rawPercentage / rawSum) * 100)),
+      percentage: item.percentage,
       color: getLanguageColor(item.language),
-    }))
-    .sort((a, b) => b.percentage - a.percentage);
+    }));
 
   return normalized.length > 0 ? normalized : FALLBACK_LANGUAGES;
 }
@@ -231,6 +303,9 @@ async function fetchFromGraphQL(
     const query = `
       query($login: String!) {
         user(login: $login) {
+          publicRepositories: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
+            totalCount
+          }
           contributionsCollection {
             contributionCalendar {
               totalContributions
@@ -242,16 +317,27 @@ async function fetchFromGraphQL(
                 }
               }
             }
-          }
-          repositories(first: 40, ownerAffiliations: OWNER, isFork: false, orderBy: { field: PUSHED_AT, direction: DESC }) {
-            totalCount
-            nodes {
-              pushedAt
-              languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
-                edges {
-                  size
-                  node {
-                    name
+            commitContributionsByRepository(maxRepositories: 100) {
+              contributions(first: 1) {
+                totalCount
+              }
+              repository {
+                isFork
+                languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+                  edges {
+                    size
+                    node {
+                      name
+                    }
+                  }
+                }
+                defaultBranchRef {
+                  target {
+                    ... on Commit {
+                      history(first: 1) {
+                        totalCount
+                      }
+                    }
                   }
                 }
               }
@@ -277,6 +363,9 @@ async function fetchFromGraphQL(
     interface GraphQLResponse {
       data?: {
         user?: {
+          publicRepositories?: {
+            totalCount?: number;
+          };
           contributionsCollection?: {
             contributionCalendar?: {
               totalContributions?: number;
@@ -288,17 +377,22 @@ async function fetchFromGraphQL(
                 }>;
               }>;
             };
-          };
-          repositories?: {
-            totalCount?: number;
-            nodes?: Array<{
-              pushedAt?: string;
-              languages?: {
-                edges?: Array<{
-                  size: number;
-                  node: { name: string };
-                }>;
-              };
+            commitContributionsByRepository?: Array<{
+              contributions?: { totalCount?: number };
+              repository?: {
+                isFork?: boolean;
+                languages?: {
+                  edges?: Array<{
+                    size: number;
+                    node: { name: string };
+                  }>;
+                };
+                defaultBranchRef?: {
+                  target?: {
+                    history?: { totalCount?: number };
+                  };
+                } | null;
+              } | null;
             }>;
           };
         };
@@ -306,7 +400,9 @@ async function fetchFromGraphQL(
     }
 
     const json = (await res.json()) as GraphQLResponse;
-    const weeks = json.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
+    const collection = json.data?.user?.contributionsCollection;
+    const calendar = collection?.contributionCalendar;
+    const weeks = calendar?.weeks;
     if (!weeks || !Array.isArray(weeks)) return null;
 
     const list: ContributionDay[] = [];
@@ -329,31 +425,49 @@ async function fetchFromGraphQL(
     list.sort((a, b) => a.date.localeCompare(b.date));
     if (list.length === 0) return null;
 
-    const repoNodes = json.data?.user?.repositories?.nodes || [];
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    const byteTotals: Record<string, number> = {};
+    // Weight each repository's language bytes by its share of commits actually made in the last 12 months
+    const commitRepos = collection?.commitContributionsByRepository || [];
+    const weightedBytes: Record<string, number> = {};
     const repoCounts: Record<string, number> = {};
+    let activeReposLastYear = 0;
 
-    for (const node of repoNodes) {
-      if (node.pushedAt && new Date(node.pushedAt) < oneYearAgo) continue;
-      for (const edge of node.languages?.edges || []) {
+    for (const entry of commitRepos) {
+      const repo = entry.repository;
+      if (!repo || repo.isFork) continue;
+      const commitsLastYear = entry.contributions?.totalCount || 0;
+      if (commitsLastYear <= 0) continue;
+
+      const edges = repo.languages?.edges || [];
+      if (edges.length === 0) continue;
+
+      const totalHistoryCommits = repo.defaultBranchRef?.target?.history?.totalCount ?? commitsLastYear;
+      const weight = Math.min(1, commitsLastYear / Math.max(commitsLastYear, totalHistoryCommits, 1));
+      let hasCountedLanguage = false;
+
+      for (const edge of edges) {
         let lang = edge.node.name;
         if (lang === "Dockerfile") lang = "Docker";
         if (lang === "Makefile" || lang === "TeX") continue;
-        byteTotals[lang] = (byteTotals[lang] || 0) + edge.size;
+        weightedBytes[lang] = (weightedBytes[lang] || 0) + edge.size * weight;
         repoCounts[lang] = (repoCounts[lang] || 0) + 1;
+        hasCountedLanguage = true;
+      }
+
+      if (hasCountedLanguage) {
+        activeReposLastYear++;
       }
     }
 
     const languages =
       Object.keys(repoCounts).length > 0
-        ? buildNormalizedLanguages(byteTotals, repoCounts)
+        ? buildNormalizedLanguages(weightedBytes, repoCounts)
         : undefined;
 
     return {
       contributions: list,
-      publicRepos: json.data?.user?.repositories?.totalCount,
+      totalContributions: calendar?.totalContributions,
+      publicRepos: json.data?.user?.publicRepositories?.totalCount,
+      activeReposLastYear: activeReposLastYear > 0 ? activeReposLastYear : undefined,
       languages,
     };
   } catch {
@@ -489,6 +603,7 @@ export async function getGitHubContributions(
     const gqlResult = await fetchFromGraphQL(username, forceFresh);
     if (gqlResult && gqlResult.contributions.length > 0) {
       contributions = gqlResult.contributions;
+      extractedTotal = gqlResult.totalContributions;
       graphqlReposCount = gqlResult.publicRepos;
       graphqlLanguages = gqlResult.languages;
     }
@@ -553,12 +668,20 @@ export async function getGitHubContributions(
 
     // Compute public repos and language distribution (skip extra REST fan-out if GraphQL already returned them)
     let publicRepos = graphqlReposCount || 0;
+    let activeReposLastYear = gqlResult?.activeReposLastYear;
     let languages = graphqlLanguages;
 
-    if (!languages || !publicRepos) {
+    if (!languages || !publicRepos || !activeReposLastYear) {
       const reposMap = await getGitHubReposMap(username, forceFresh);
-      const reposCount = Object.keys(reposMap).length;
-      if (!publicRepos) publicRepos = reposCount > 0 ? reposCount : 55;
+      const reposList = Object.values(reposMap);
+      if (!publicRepos) publicRepos = reposList.length > 0 ? reposList.length : 55;
+      if (!activeReposLastYear) {
+        const oneYearAgo = new Date();
+        oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+        activeReposLastYear = reposList.filter(
+          (r) => !r.fork && new Date(r.pushedAt || r.updatedAt) >= oneYearAgo
+        ).length;
+      }
       if (!languages) languages = await computeLanguageDistribution(reposMap, username, forceFresh);
     }
 
@@ -568,6 +691,7 @@ export async function getGitHubContributions(
       currentStreak,
       activeDays,
       publicRepos,
+      activeReposLastYear: activeReposLastYear && activeReposLastYear > 0 ? activeReposLastYear : undefined,
       languages,
       contributions,
       lastFetchedAt: new Date().toISOString(),
@@ -601,10 +725,15 @@ export async function computeLanguageDistribution(
   const oneYearAgo = new Date();
   oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
 
-  // Cap active repos queried via REST fallback to top 15 recently updated to avoid rate-limit fan-out
+  // Query non-fork owner repos pushed in the last 365 days (skip repos without code languages)
   const activeRepos = Object.values(reposMap)
-    .filter((repo) => new Date(repo.updatedAt) >= oneYearAgo)
-    .slice(0, 15);
+    .filter(
+      (repo) =>
+        !repo.fork &&
+        repo.language !== null &&
+        new Date(repo.pushedAt || repo.updatedAt) >= oneYearAgo
+    )
+    .slice(0, 25);
 
   if (activeRepos.length === 0) {
     return FALLBACK_LANGUAGES;
@@ -622,11 +751,14 @@ export async function computeLanguageDistribution(
         });
         if (res.ok) {
           const data = (await res.json()) as Record<string, number>;
+          // Without GraphQL commit counts, discount repos created before the last 12 months
+          // so minor fixes to legacy multi-MB repos don't skew the 1-year breakdown
+          const weight = repo.createdAt && new Date(repo.createdAt) < oneYearAgo ? 0.15 : 1;
           for (const [rawLang, bytes] of Object.entries(data)) {
             let lang = rawLang;
             if (lang === "Dockerfile") lang = "Docker";
             if (lang === "Makefile" || lang === "TeX") continue;
-            byteTotals[lang] = (byteTotals[lang] || 0) + bytes;
+            byteTotals[lang] = (byteTotals[lang] || 0) + bytes * weight;
             repoCounts[lang] = (repoCounts[lang] || 0) + 1;
           }
         }
